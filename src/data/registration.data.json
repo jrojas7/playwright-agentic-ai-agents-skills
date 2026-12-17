@@ -1,0 +1,311 @@
+{
+  "$comment": "SCRUM-1 registration data. null leaves a field empty or unselected. Emails are generated (src/factories) unless a row sets one. qaseId is the case number in Qase project TSTORE.",
+  "validUser": {
+    "socialTitle": "Mr.",
+    "firstName": "Qa",
+    "lastName": "Tester",
+    "password": "Abc123",
+    "birthdate": null,
+    "partnerOffers": false,
+    "newsletter": false,
+    "acceptTerms": true
+  },
+  "accepted": [
+    {
+      "name": "all fields filled",
+      "qaseId": 1,
+      "overrides": {
+        "birthdate": "05/31/1970"
+      },
+      "tags": [
+        "@smoke",
+        "@ac1",
+        "@ac2",
+        "@ac5",
+        "@ac6"
+      ]
+    },
+    {
+      "name": "only the required fields (Birthdate empty)",
+      "qaseId": 2,
+      "overrides": {
+        "socialTitle": "Mrs."
+      },
+      "tags": [
+        "@ac5"
+      ]
+    },
+    {
+      "name": "the first and last name shown at the top-right",
+      "qaseId": 3,
+      "overrides": {},
+      "tags": [
+        "@ac6"
+      ]
+    },
+    {
+      "name": "a 6-character password (at the minimum)",
+      "qaseId": 12,
+      "overrides": {
+        "password": "Abc123"
+      },
+      "tags": [
+        "@ac3",
+        "@validation",
+        "@password"
+      ]
+    },
+    {
+      "name": "a 72-character password (at the maximum)",
+      "qaseId": 13,
+      "overrides": {
+        "password": "Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1"
+      },
+      "tags": [
+        "@ac3",
+        "@validation",
+        "@password"
+      ]
+    },
+    {
+      "name": "a valid Birthdate (MM/DD/YYYY)",
+      "qaseId": 20,
+      "overrides": {
+        "birthdate": "05/31/1970"
+      },
+      "tags": [
+        "@ac5",
+        "@validation",
+        "@birthdate"
+      ]
+    },
+    {
+      "name": "the optional offers and newsletter boxes unchecked",
+      "qaseId": 24,
+      "overrides": {
+        "partnerOffers": false,
+        "newsletter": false
+      },
+      "tags": [
+        "@ac2"
+      ]
+    }
+  ],
+  "blockedByBrowser": [
+    {
+      "name": "First name is empty",
+      "qaseId": 6,
+      "overrides": {
+        "firstName": null
+      },
+      "invalidField": "firstName",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@ac2",
+        "@negative"
+      ]
+    },
+    {
+      "name": "Last name is empty",
+      "qaseId": 7,
+      "overrides": {
+        "lastName": null
+      },
+      "invalidField": "lastName",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@ac2",
+        "@negative"
+      ]
+    },
+    {
+      "name": "Email is empty",
+      "qaseId": 8,
+      "overrides": {
+        "email": null
+      },
+      "invalidField": "email",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@ac2",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "Password is empty",
+      "qaseId": 9,
+      "overrides": {
+        "password": null
+      },
+      "invalidField": "password",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@ac2",
+        "@ac3",
+        "@negative",
+        "@password"
+      ]
+    },
+    {
+      "name": "the terms box is unchecked",
+      "qaseId": 10,
+      "overrides": {
+        "acceptTerms": false
+      },
+      "invalidField": "terms",
+      "reason": "requiredCheckbox",
+      "message": "Please check this box if you want to proceed.",
+      "tags": [
+        "@ac2",
+        "@negative"
+      ]
+    },
+    {
+      "name": "the email has no '@'",
+      "qaseId": 15,
+      "overrides": {
+        "email": "qa.scrum1example.com"
+      },
+      "invalidField": "email",
+      "reason": "invalidEmail",
+      "message": "Please include an '@' in the email address. 'qa.scrum1example.com' is missing an '@'.",
+      "tags": [
+        "@ac4",
+        "@validation",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "the email has nothing after '@'",
+      "qaseId": 16,
+      "overrides": {
+        "email": "qa.scrum1@"
+      },
+      "invalidField": "email",
+      "reason": "invalidEmail",
+      "message": "Please enter a part following '@'. 'qa.scrum1@' is incomplete.",
+      "tags": [
+        "@ac4",
+        "@validation",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "the email has nothing before '@'",
+      "qaseId": 18,
+      "overrides": {
+        "email": "@example.com"
+      },
+      "invalidField": "email",
+      "reason": "invalidEmail",
+      "message": "Please enter a part followed by '@'. '@example.com' is incomplete.",
+      "tags": [
+        "@ac4",
+        "@validation",
+        "@negative",
+        "@email"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "name": "a 5-character password (one below the minimum)",
+      "qaseId": 11,
+      "overrides": {
+        "password": "Abc12"
+      },
+      "message": "Password must be between 6 and 72 characters long",
+      "tags": [
+        "@ac3",
+        "@validation",
+        "@negative",
+        "@password"
+      ]
+    },
+    {
+      "name": "a 73-character password (one above the maximum)",
+      "qaseId": 14,
+      "overrides": {
+        "password": "Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1Ab1c"
+      },
+      "message": "Password must be between 6 and 72 characters long",
+      "tags": [
+        "@ac3",
+        "@validation",
+        "@negative",
+        "@password"
+      ]
+    },
+    {
+      "name": "an email without a domain extension",
+      "qaseId": 17,
+      "overrides": {
+        "email": "qa.scrum1@example"
+      },
+      "message": "Invalid format.",
+      "tags": [
+        "@ac4",
+        "@validation",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "a Birthdate in the wrong format (DD/MM/YYYY)",
+      "qaseId": 21,
+      "overrides": {
+        "birthdate": "31/05/1970"
+      },
+      "message": "Format should be 05/31/1970.",
+      "tags": [
+        "@ac5",
+        "@validation",
+        "@negative",
+        "@birthdate"
+      ]
+    },
+    {
+      "name": "a First name with digits",
+      "qaseId": 22,
+      "overrides": {
+        "firstName": "Qa1"
+      },
+      "message": "Invalid format.",
+      "tags": [
+        "@ac2",
+        "@validation",
+        "@negative"
+      ]
+    },
+    {
+      "name": "a Last name with digits",
+      "qaseId": 23,
+      "overrides": {
+        "lastName": "Tester1"
+      },
+      "message": "Invalid format.",
+      "tags": [
+        "@ac2",
+        "@validation",
+        "@negative"
+      ]
+    }
+  ],
+  "duplicateEmail": {
+    "qaseId": 19,
+    "message": "The email is already used, please choose another one or sign in"
+  },
+  "missingSocialTitle": {
+    "qaseId": 5
+  },
+  "formFromSignIn": {
+    "qaseId": 4
+  }
+}

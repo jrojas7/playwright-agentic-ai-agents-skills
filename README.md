@@ -1,0 +1,101 @@
+# AI agents + skills QA project
+
+Playwright + TypeScript framework driven by Claude Code agents. Rules for writing tests are in `CLAUDE.md`.
+
+## Setup
+
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill in the values. `.env` is git-ignored; never commit it.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | All tests, all projects (Chromium, Firefox, WebKit, Mobile Chrome, Mobile Safari) |
+| `npm run test:smoke` | `@smoke` tests on Chromium |
+| `npx playwright test --grep @scrum-1` | Every test of one Jira story |
+| `npm run lint` / `npm run lint:fix` | ESLint (must report 0 problems) |
+| `npm run typecheck` | TypeScript strict check (Playwright does not type-check) |
+
+## Structure
+
+Rules are in `CLAUDE.md`. In short: specs in `tests/ui/` (one per feature), page objects and components in
+`src/pages/`, fixtures in `src/fixtures/test-fixtures.ts`, JSON test data with zod schemas in `src/data/`, runtime
+builders in `src/factories/`, environment access in `src/config/`. `tests/seed.spec.ts` only opens the store for the
+planner and generator agents.
+
+The `framework-conventions` skill (`.claude/skills/framework-conventions/SKILL.md`) is the checklist for turning
+generated tests into this structure. Each automated test carries its Qase case in a
+`{ type: 'QaseID', description: '<number>' }` annotation.
+
+## Test coverage
+
+| Feature | Spec | Story | Page objects | Data |
+|---|---|---|---|---|
+| Registration | `tests/ui/registration.spec.ts` (24 tests, `TSTORE-1` to `TSTORE-24`) | SCRUM-1 (`@scrum-1`, `@ac1`-`@ac6`) | `registration.page.ts`, `customer-form.component.ts`, `header.component.ts`, `home.page.ts`, `login.page.ts` | `registration.data.json`, `native-messages.data.json` |
+
+`TSTORE-25` (script in First name) and `TSTORE-26` (layout and usability) are manual cases.
+
+## Known notes
+
+These tests fail because the site does not match the story. They are possible defects; do not weaken them.
+
+- **`TSTORE-5` / SCRUM-1 AC2:** the store creates the account when no Social title is selected; the story says it is
+  required (`requires a Social title`).
+
+Firefox's own validation texts (`native-messages.data.json`) are confirmed by a run on Firefox. The WebKit texts are
+not confirmed yet: on the machine where these tests were written, Playwright's WebKit does not start (missing
+`harfbuzz-icu.dll`), so WebKit and Mobile Safari fail at launch there. CI runs on Linux.
+
+## Environment variables
+
+| Variable | Used by | Where it is set |
+|---|---|---|
+| `BASE_URL` | Playwright `baseURL` | `.env` locally, GitHub variable in CI |
+| `LOGIN_EMAIL`, `LOGIN_PASSWORD`, `LOGIN_DISPLAY_NAME` | Login tests | `.env` locally, GitHub secrets in CI |
+| `QASE_API_TOKEN` | Qase MCP server (Claude Code) | Windows user environment variable (see below) |
+| `QASE_API_TOKEN` (secret) | Qase reporter in CI: sends results to a run in project `TSTORE` | GitHub secret; the workflow passes it as `QASE_TESTOPS_API_TOKEN`. Local runs never report to Qase. |
+
+## CI
+
+`.github/workflows/playwright.yml` runs on every push and pull request to `main`/`master`, and on demand: lint,
+type-check, then all tests on the five projects. It needs, in the repository's Settings -> Secrets and variables ->
+Actions: the variable `BASE_URL`, the secrets `LOGIN_EMAIL`/`LOGIN_PASSWORD` only once login tests are added, and the
+secret `QASE_API_TOKEN` for Qase results. The HTML report is kept as the `playwright-report` artifact.
+
+## QA process (`/qa-story <JIRA-KEY>`)
+
+The `qa-story` skill (`.claude/skills/qa-story/SKILL.md`) runs the QA process for one Jira story, for example `/qa-story SCRUM-1`.
+
+| Step | What happens | Done by | Status |
+|---|---|---|---|
+| 1 | Read the story and number its acceptance criteria | `qa-story` skill (Atlassian MCP) | Built |
+| 2 | Test plan saved to `specs/<key>-<feature>.plan.md` | `playwright-test-planner` agent | Built |
+| 3 | Cases created in Qase project `TSTORE`, one suite per feature, linked to the story | `qase-case-writer` agent | Built |
+| 6 | Automated tests in `tests/ui/`, one per automated Qase case | `playwright-test-generator` agent + `framework-conventions` skill | Built |
+| 0, 4, 5, 7-9 | Slack trigger, manual run with evidence, Jira bugs, GitHub push, CI, healing | | Planned |
+
+Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read) and `state.json` (Qase suite and case IDs, so a re-run does not create duplicates).
+
+## MCP servers (`.mcp.json`)
+
+| Server | Purpose |
+|---|---|
+| `playwright-test` | Playwright planner, generator and healer agents |
+| `qase` | Official Qase MCP server ([`@qase/mcp-server`](https://github.com/qase-tms/qase-mcp-server)): creates test cases, runs, results and attachments in Qase |
+
+### Qase MCP server
+
+Runs locally with `npx` (needs Node.js 20+), so it works on every Qase plan, including Free. The hosted Qase connector does not work on the Free plan.
+
+1. Create an API token in Qase: <https://app.qase.io/user/api/token> (EU workspaces: <https://app-eu.qase.io/user/api/token>).
+2. Set it as a Windows user environment variable. Claude Code fills `${QASE_API_TOKEN}` in `.mcp.json` from the system environment, not from `.env`:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable('QASE_API_TOKEN', '<your token>', 'User')
+   ```
+
+3. Fully restart the Claude app so it picks up the variable, and approve the `qase` project server if asked.
+4. EU workspace (`app-eu.qase.io`): add `"QASE_API_DOMAIN": "api-eu.qase.io"` to the `qase` server's `env` in `.mcp.json`.
+
+Free plan note: Qase keeps test history for 30 days, so execution evidence older than that is removed.

@@ -1,0 +1,13 @@
+{
+  "$comment": "Text of the browser's own validation messages on Firefox and WebKit. Chromium's text is in each data row ('message') because it includes the typed value. The Firefox texts have not been confirmed in a real run on this machine.",
+  "firefox": {
+    "requiredField": "Please fill out this field.",
+    "requiredCheckbox": "Please check this box if you want to proceed.",
+    "invalidEmail": "Please enter an email address."
+  },
+  "webkit": {
+    "requiredField": "Fill out this field",
+    "requiredCheckbox": "Select this checkbox",
+    "invalidEmail": "Enter an email address"
+  }
+}

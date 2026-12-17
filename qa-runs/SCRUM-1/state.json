@@ -1,0 +1,281 @@
+{
+  "story": "SCRUM-1",
+  "jiraUrl": "https://test-lab-jc.atlassian.net/browse/SCRUM-1",
+  "qaseProject": "TSTORE",
+  "plan": "specs/scrum-1-registration.plan.md",
+  "suites": [
+    {
+      "id": 1,
+      "title": "Registration"
+    }
+  ],
+  "jiraLinked": true,
+  "jiraLinkError": null,
+  "cases": [
+    {
+      "qaseId": 1,
+      "title": "Creates an account with all fields filled (happy path)",
+      "suite": "Registration",
+      "ac": [
+        "AC1",
+        "AC2",
+        "AC5",
+        "AC6"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 2,
+      "title": "Creates an account with only the required fields (Birthdate empty)",
+      "suite": "Registration",
+      "ac": [
+        "AC5"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 3,
+      "title": "Shows first and last name at top-right after sign-up",
+      "suite": "Registration",
+      "ac": [
+        "AC6"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 4,
+      "title": "Registration form is reachable from Sign in -> Create one here",
+      "suite": "Registration",
+      "ac": [
+        "AC1"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 5,
+      "title": "Social title is required",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 6,
+      "title": "First name is required",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 7,
+      "title": "Last name is required",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 8,
+      "title": "Email is required",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 9,
+      "title": "Password is required",
+      "suite": "Registration",
+      "ac": [
+        "AC2",
+        "AC3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 10,
+      "title": "Terms and conditions agreement is required",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 11,
+      "title": "Rejects a 5-character password (one below minimum)",
+      "suite": "Registration",
+      "ac": [
+        "AC3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 12,
+      "title": "Accepts a 6-character password (at minimum)",
+      "suite": "Registration",
+      "ac": [
+        "AC3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 13,
+      "title": "Accepts a 72-character password (at maximum)",
+      "suite": "Registration",
+      "ac": [
+        "AC3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 14,
+      "title": "Rejects a 73-character password (one above maximum)",
+      "suite": "Registration",
+      "ac": [
+        "AC3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 15,
+      "title": "Rejects an email without '@'",
+      "suite": "Registration",
+      "ac": [
+        "AC4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 16,
+      "title": "Rejects an email with nothing after '@'",
+      "suite": "Registration",
+      "ac": [
+        "AC4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 17,
+      "title": "Rejects an email without a domain extension",
+      "suite": "Registration",
+      "ac": [
+        "AC4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 18,
+      "title": "Rejects an email with nothing before '@'",
+      "suite": "Registration",
+      "ac": [
+        "AC4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 19,
+      "title": "Rejects an already registered email",
+      "suite": "Registration",
+      "ac": [
+        "AC1"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 20,
+      "title": "Accepts a valid Birthdate (MM/DD/YYYY)",
+      "suite": "Registration",
+      "ac": [
+        "AC5"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 21,
+      "title": "Rejects a Birthdate in the wrong format",
+      "suite": "Registration",
+      "ac": [
+        "AC5"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 22,
+      "title": "Rejects a First name with digits",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 23,
+      "title": "Rejects a Last name with digits",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 24,
+      "title": "Optional checkboxes (offers, newsletter) are not required",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 25,
+      "title": "Script in First name is not executed or stored as markup",
+      "suite": "Registration",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "manual",
+      "planFile": "tests/ui/registration.spec.ts"
+    },
+    {
+      "qaseId": 26,
+      "title": "Registration form layout and Password Show button usability",
+      "suite": "Registration",
+      "ac": [
+        "AC1",
+        "AC3"
+      ],
+      "automation": "manual",
+      "planFile": "tests/ui/registration.spec.ts"
+    }
+  ]
+}
