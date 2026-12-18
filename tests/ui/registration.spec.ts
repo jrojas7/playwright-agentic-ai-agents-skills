@@ -55,7 +55,10 @@ test.describe('Registration', { tag: '@scrum-1' }, () => {
       'requires a Social title',
       { tag: ['@ac2', '@negative'], annotation: qaseCase(missingSocialTitle.qaseId) },
       async ({ registrationPage, header }) => {
-        // Known possible defect (README "Known notes"): the store creates the account without a Social title.
+        // Logged defect (README "Known notes"). The assertions stay as the story says; when the store is fixed this
+        // test passes, Playwright reports "expected to fail" and the marker must be removed.
+        test.fail(true, 'SCRUM-8: the store creates the account without a Social title');
+
         await registrationPage.register(buildUser({ socialTitle: null }));
 
         await registrationPage.expectOpened();
