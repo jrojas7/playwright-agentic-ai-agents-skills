@@ -38,14 +38,17 @@ generated tests into this structure. Each automated test carries its Qase case i
 
 ## Known notes
 
-These tests fail because the site does not match the story. They are possible defects; do not weaken them.
+These tests fail because the site does not match the story. They are defects; do not weaken them. Once logged in
+Jira, each one is marked `test.fail(true, '<bug key>: ...')`, so CI stays green while the defect exists and the test
+turns red ("expected to fail, but passed") when it is fixed: then remove the marker and re-test the bug.
 
-- **`TSTORE-5` / SCRUM-1 AC2:** the store creates the account when no Social title is selected; the story says it is
-  required (`requires a Social title`).
+| Qase case | Story / AC | Bug | Test | What the site does |
+|---|---|---|---|---|
+| `TSTORE-5` | SCRUM-1 AC2 | [SCRUM-8](https://test-lab-jc.atlassian.net/browse/SCRUM-8) | `requires a Social title` | Creates the account when no Social title is selected; the story says it is required. |
 
-Firefox's own validation texts (`native-messages.data.json`) are confirmed by a run on Firefox. The WebKit texts are
-not confirmed yet: on the machine where these tests were written, Playwright's WebKit does not start (missing
-`harfbuzz-icu.dll`), so WebKit and Mobile Safari fail at launch there. CI runs on Linux.
+The browsers' own validation texts (`native-messages.data.json`) are confirmed on all five projects by CI run
+"CI main #1". On the Windows machine where these tests were written, Playwright's WebKit does not start (missing
+`harfbuzz-icu.dll`), so WebKit and Mobile Safari only run in CI (Linux).
 
 ## Environment variables
 

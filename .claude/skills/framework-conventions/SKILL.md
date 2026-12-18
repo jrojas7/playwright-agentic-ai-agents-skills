@@ -67,6 +67,11 @@ per-browser texts in data.
 Keep the expected result from the plan and the story. A test that fails because the site does not match the story is
 a possible defect: never weaken the assertion. Note it in the README's "Known notes" with the Qase ID.
 
+Once the defect is logged in Jira, mark the test as an expected failure as the first line of its body, with the bug
+key as the reason: `test.fail(true, '<BUG-KEY>: <what the site does>')`. The assertions stay unchanged. Never use
+`test.skip` for a defect. A test marked this way is not broken: do not "heal" it. If it starts passing ("expected to
+fail, but passed"), the defect may be fixed: report it, so the marker is removed and the bug re-tested.
+
 ## Done when
 
 - [ ] No locators, `page.` calls or literal test data in `tests/ui/`

@@ -277,5 +277,14 @@
       "automation": "manual",
       "planFile": "tests/ui/registration.spec.ts"
     }
+  ],
+  "bugs": [
+    {
+      "key": "SCRUM-8",
+      "url": "https://test-lab-jc.atlassian.net/browse/SCRUM-8",
+      "summary": "Registration: account is created without a Social title, although it is a required field",
+      "qaseCase": 5,
+      "draft": "qa-runs/SCRUM-1/bugs/social-title-not-required.md"
+    }
   ]
 }
