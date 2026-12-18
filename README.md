@@ -76,7 +76,10 @@ The `qa-story` skill (`.claude/skills/qa-story/SKILL.md`) runs the QA process fo
 | 2 | Test plan saved to `specs/<key>-<feature>.plan.md` | `playwright-test-planner` agent | Built |
 | 3 | Cases created in Qase project `TSTORE`, one suite per feature, linked to the story | `qase-case-writer` agent | Built |
 | 6 | Automated tests in `tests/ui/`, one per automated Qase case | `playwright-test-generator` agent + `framework-conventions` skill | Built |
-| 0, 4, 5, 7-9 | Slack trigger, manual run with evidence, Jira bugs, GitHub push, CI, healing | | Planned |
+| 7 | Branch, commit and pull request, after the user confirms | `qa-story` skill | Built |
+| 8 | CI result checked; results in a Qase run; cases set to *Automated* after the merge | `qa-story` skill + GitHub Actions + Qase reporter | Built |
+| 9 | Failures classified; test problems healed after the user confirms, real defects never healed | `playwright-test-healer` agent, with the rules in `qa-story` | Built |
+| 0, 4, 5 | Slack trigger, manual run with evidence, Jira bugs | | Planned |
 
 Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read) and `state.json` (Qase suite and case IDs, so a re-run does not create duplicates).
 
