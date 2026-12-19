@@ -286,5 +286,17 @@
       "qaseCase": 5,
       "draft": "qa-runs/SCRUM-1/bugs/social-title-not-required.md"
     }
+  ],
+  "manualRuns": [
+    {
+      "qaseRun": 7,
+      "title": "Manual SCRUM-1 2026-12-19",
+      "passed": [
+        25
+      ],
+      "failed": [
+        26
+      ]
+    }
   ]
 }
