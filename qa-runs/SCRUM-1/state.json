@@ -22,7 +22,7 @@
         "AC5",
         "AC6"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -32,7 +32,7 @@
       "ac": [
         "AC5"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -42,7 +42,7 @@
       "ac": [
         "AC6"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -52,7 +52,7 @@
       "ac": [
         "AC1"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -62,7 +62,7 @@
       "ac": [
         "AC2"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -72,7 +72,7 @@
       "ac": [
         "AC2"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -82,7 +82,7 @@
       "ac": [
         "AC2"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -92,7 +92,7 @@
       "ac": [
         "AC2"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -103,7 +103,7 @@
         "AC2",
         "AC3"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -113,7 +113,7 @@
       "ac": [
         "AC2"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -123,7 +123,7 @@
       "ac": [
         "AC3"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -133,7 +133,7 @@
       "ac": [
         "AC3"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -143,7 +143,7 @@
       "ac": [
         "AC3"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -153,7 +153,7 @@
       "ac": [
         "AC3"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -163,7 +163,7 @@
       "ac": [
         "AC4"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -173,7 +173,7 @@
       "ac": [
         "AC4"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -183,7 +183,7 @@
       "ac": [
         "AC4"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -193,7 +193,7 @@
       "ac": [
         "AC4"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -203,7 +203,7 @@
       "ac": [
         "AC1"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -213,7 +213,7 @@
       "ac": [
         "AC5"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -223,7 +223,7 @@
       "ac": [
         "AC5"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -233,7 +233,7 @@
       "ac": [
         "AC2"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -243,7 +243,7 @@
       "ac": [
         "AC2"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
@@ -253,7 +253,7 @@
       "ac": [
         "AC2"
       ],
-      "automation": "to-be-automated",
+      "automation": "automated",
       "planFile": "tests/ui/registration.spec.ts"
     },
     {
