@@ -9,3 +9,6 @@ node_modules/
 
 # Local secrets
 .env
+
+# Manual-run evidence (uploaded to Qase)
+/qa-runs/*/evidence/

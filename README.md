@@ -34,7 +34,9 @@ generated tests into this structure. Each automated test carries its Qase case i
 |---|---|---|---|---|
 | Registration | `tests/ui/registration.spec.ts` (24 tests, `TSTORE-1` to `TSTORE-24`) | SCRUM-1 (`@scrum-1`, `@ac1`-`@ac6`) | `registration.page.ts`, `customer-form.component.ts`, `header.component.ts`, `home.page.ts`, `login.page.ts` | `registration.data.json`, `native-messages.data.json` |
 
-`TSTORE-25` (script in First name) and `TSTORE-26` (layout and usability) are manual cases.
+`TSTORE-25` (script in First name) and `TSTORE-26` (layout and usability) are manual cases. Last manual run
+(Qase run 7, 2026-12-19): `TSTORE-25` passed; `TSTORE-26` failed on its last step: after an error in another field, Birthdate comes back
+as `1990-05-31` instead of `05/31/1990` ([SCRUM-9](https://test-lab-jc.atlassian.net/browse/SCRUM-9)).
 
 ## Known notes
 
@@ -75,13 +77,15 @@ The `qa-story` skill (`.claude/skills/qa-story/SKILL.md`) runs the QA process fo
 | 1 | Read the story and number its acceptance criteria | `qa-story` skill (Atlassian MCP) | Built |
 | 2 | Test plan saved to `specs/<key>-<feature>.plan.md` | `playwright-test-planner` agent | Built |
 | 3 | Cases created in Qase project `TSTORE`, one suite per feature, linked to the story | `qase-case-writer` agent | Built |
+| 4 | Manual cases run in the browser; video, a screenshot per step and results in a Qase run `Manual <KEY> <date>` | `qa-story` skill (Playwright script + Qase MCP) | Built |
+| 5 | Failures drafted as Jira bugs, created after the user confirms, linked to the story and the Qase case | `qa-story` skill (Atlassian MCP) | Built |
 | 6 | Automated tests in `tests/ui/`, one per automated Qase case | `playwright-test-generator` agent + `framework-conventions` skill | Built |
 | 7 | Branch, commit and pull request, after the user confirms | `qa-story` skill | Built |
 | 8 | CI result checked; results in a Qase run; cases set to *Automated* after the merge | `qa-story` skill + GitHub Actions + Qase reporter | Built |
 | 9 | Failures classified; test problems healed after the user confirms, real defects never healed | `playwright-test-healer` agent, with the rules in `qa-story` | Built |
-| 0, 4, 5 | Slack trigger, manual run with evidence, Jira bugs | | Planned |
+| 0 | Slack message starts the process | | Planned |
 
-Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read) and `state.json` (Qase suite and case IDs, so a re-run does not create duplicates).
+Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read), `state.json` (Qase suite, case IDs, manual runs and bugs, so a re-run does not create duplicates) and `bugs/` (bug drafts). Screenshots and videos of manual runs stay in `evidence/`, which is git-ignored; the copies to share are in Qase.
 
 ## MCP servers (`.mcp.json`)
 

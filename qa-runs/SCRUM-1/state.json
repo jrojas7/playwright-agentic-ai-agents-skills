@@ -285,6 +285,25 @@
       "summary": "Registration: account is created without a Social title, although it is a required field",
       "qaseCase": 5,
       "draft": "qa-runs/SCRUM-1/bugs/social-title-not-required.md"
+    },
+    {
+      "key": "SCRUM-9",
+      "url": "https://test-lab-jc.atlassian.net/browse/SCRUM-9",
+      "summary": "Registration: Birthdate changes from MM/DD/YYYY to YYYY-MM-DD after an error in another field",
+      "qaseCase": 26,
+      "draft": "qa-runs/SCRUM-1/bugs/birthdate-format-changes-after-error.md"
+    }
+  ],
+  "manualRuns": [
+    {
+      "qaseRun": 7,
+      "title": "Manual SCRUM-1 2026-12-19",
+      "passed": [
+        25
+      ],
+      "failed": [
+        26
+      ]
     }
   ]
 }
