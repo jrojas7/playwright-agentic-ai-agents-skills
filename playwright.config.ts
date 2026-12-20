@@ -32,7 +32,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: [['html'], ...qaseReporter],
+  // On CI 'list' prints a summary that names the flaky tests (passed only on a retry); Qase alone prints none.
+  reporter: [['html'], ...(process.env.CI ? [['list'] as const] : []), ...qaseReporter],
   timeout: 90_000,
   expect: { timeout: 10_000 },
   use: {
