@@ -1,6 +1,6 @@
 # Bug draft: Birthdate changes format after a validation error
 
-Status: DRAFT, waiting for the user's confirmation. Not created in Jira.
+Status: CREATED as SCRUM-9 (https://test-lab-jc.atlassian.net/browse/SCRUM-9) on 2026-12-20. Relates to SCRUM-1; linked to Qase case TSTORE-26.
 
 ## Jira fields
 

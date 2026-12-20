@@ -127,7 +127,8 @@ For each failed manual case, and each real defect found by the automated tests (
 3. Show the user each draft and **ask before creating it**. One yes covers the bugs shown, nothing else. If the user
    says no, keep the draft with `Status: REJECTED` and the reason, so it is not proposed again.
 4. Create it with `createJiraIssue` (type Bug, labels `qa-pipeline`, the feature, `<key-lower>-ac<n>`), link it to the
-   story (`Relates`), and link the Qase case to it with `qase_external_issue_link`. Read both links back.
+   story (`Relates`), and link the Qase case to it with `qase_external_issue_link`. Qase can answer
+   "not found" for a bug created seconds ago: wait about a minute and try again. Read both links back.
 5. Update the draft's status and `bugs` in `state.json`. If an automated test covers it, mark that test as described in
    `framework-conventions`. A manual case stays *failed* in its run until the bug is fixed and re-tested.
 
