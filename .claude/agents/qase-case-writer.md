@@ -24,7 +24,7 @@ delete anything in Qase.
 Each `#### <n>. <title>` heading is one test case. Its first step is a metadata line:
 
 ```
-CASE INFO | Feature: <feature> | AC: <AC1, AC2> | Behavior: positive|negative | Type: functional|smoke|... | Priority: high|medium|low | Severity: critical|major|normal|minor | Automation: to-be-automated|manual | Reason: <why> | Tags: <tag, tag> | Preconditions: <text> | Test data: <text>
+CASE INFO | Feature: <feature> | AC: <AC1, AC2> | Behavior: positive|negative | Type: functional|smoke|... | Priority: high|medium|low | Severity: critical|major|normal|minor | Automation: to-be-automated|manual | Reason: <why> | Tags: <tag, tag> | Assumed: none, or <steps and what is assumed> | Preconditions: <text> | Test data: <text>
 ```
 
 The remaining steps are the case steps: the step line is the action, its `- expect:` lines are the expected result.
@@ -47,7 +47,8 @@ to-be-automated) and list the case under "Assumptions" in your report.
    - `suite_id`, `preconditions`, `priority`, `severity`, `type`, `behavior`
    - `automation`: `To be automated` or `Manual`, from the CASE INFO line
    - `status`: `Actual`
-   - `description`: what the case proves, the AC it covers, the story key and `jiraUrl`, and the automation reason
+   - `description`: what the case proves, the AC it covers, the story key and `jiraUrl`, and the automation reason.
+     When `Assumed` is not `none`, add a line `Assumed, not stated in the story: <text>`
    - `steps` (classic): one Qase step per plan step, in order (never merge plan steps). `action` = the step,
      `data` = the test data used in that step (if any), `expected_result` = the step's expectations joined with
      line breaks

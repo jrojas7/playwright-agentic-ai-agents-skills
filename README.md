@@ -75,15 +75,17 @@ The `qa-story` skill (`.claude/skills/qa-story/SKILL.md`) runs the QA process fo
 | Step | What happens | Done by | Status |
 |---|---|---|---|
 | 1 | Read the story and number its acceptance criteria | `qa-story` skill (Atlassian MCP) | Built |
-| 2 | Test plan saved to `specs/<key>-<feature>.plan.md` | `playwright-test-planner` agent | Built |
+| 2 | Test plan saved to `specs/<key>-<feature>.plan.md`; the user reviews it, with every expected result the story does not state, before step 3 | `playwright-test-planner` agent | Built |
 | 3 | Cases created in Qase project `TSTORE`, one suite per feature, linked to the story | `qase-case-writer` agent | Built |
-| 4 | Manual cases run in the browser; video, a screenshot per step and results in a Qase run `Manual <KEY> <date>` | `qa-story` skill (Playwright script + Qase MCP) | Built |
-| 5 | Failures drafted as Jira bugs, created after the user confirms, linked to the story and the Qase case | `qa-story` skill (Atlassian MCP) | Built |
+| 4 | Manual cases run in the browser; video, a screenshot per step and results in a Qase run `Manual <KEY> <date>` | `manual-test-runner` agent (Playwright script + Qase MCP), checked by `qa-story` | Built |
+| 5 | Failures drafted as Jira bugs, created after the user confirms, linked to the story and the Qase case, with a screenshot attached | `qa-story` skill (Atlassian MCP) | Built |
 | 6 | Automated tests in `tests/ui/`, one per automated Qase case | `playwright-test-generator` agent + `framework-conventions` skill | Built |
 | 7 | Branch, commit and pull request, after the user confirms | `qa-story` skill | Built |
-| 8 | CI result checked; results in a Qase run; cases set to *Automated* after the merge | `qa-story` skill + GitHub Actions + Qase reporter | Built |
+| 8 | CI result checked, flaky tests listed; results in a Qase run; cases set to *Automated* after the merge | `qa-story` skill + GitHub Actions + Qase reporter | Built |
 | 9 | Failures classified; test problems healed after the user confirms, real defects never healed | `playwright-test-healer` agent, with the rules in `qa-story` | Built |
 | 0 | Slack message starts the process | | Planned |
+
+`/qa-story <BUG-KEY>` re-tests a fixed bug: it runs the bug's case again and, after the user confirms, closes the bug in Jira.
 
 Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read), `state.json` (Qase suite, case IDs, manual runs and bugs, so a re-run does not create duplicates) and `bugs/` (bug drafts). Screenshots and videos of manual runs stay in `evidence/`, which is git-ignored; the copies to share are in Qase.
 

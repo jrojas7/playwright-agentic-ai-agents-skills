@@ -304,6 +304,14 @@
       "failed": [
         26
       ]
+    },
+    {
+      "qaseRun": 9,
+      "title": "Manual SCRUM-1 2026-12-20 (manual-test-runner trial)",
+      "passed": [],
+      "failed": [
+        26
+      ]
     }
   ]
 }
