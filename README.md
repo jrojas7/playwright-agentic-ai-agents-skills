@@ -65,8 +65,8 @@ The browsers' own validation texts (`native-messages.data.json`) are confirmed o
 
 `.github/workflows/playwright.yml` runs on every push and pull request to `main`/`master`, and on demand: lint,
 type-check, then all tests on the five projects. It needs, in the repository's Settings -> Secrets and variables ->
-Actions: the variable `BASE_URL`, the secrets `LOGIN_EMAIL`/`LOGIN_PASSWORD` only once login tests are added, and the
-secret `QASE_API_TOKEN` for Qase results. The HTML report is kept as the `playwright-report` artifact.
+Actions: the variable `BASE_URL`, the secrets `LOGIN_EMAIL`, `LOGIN_PASSWORD` and `LOGIN_DISPLAY_NAME` (login tests),
+and the secret `QASE_API_TOKEN` for Qase results. The HTML report is kept as the `playwright-report` artifact.
 
 ## QA process (`/qa-story <JIRA-KEY>`)
 
@@ -83,11 +83,22 @@ The `qa-story` skill (`.claude/skills/qa-story/SKILL.md`) runs the QA process fo
 | 7 | Branch, commit and pull request, after the user confirms | `qa-story` skill | Built |
 | 8 | CI result checked, flaky tests listed; results in a Qase run; cases set to *Automated* after the merge | `qa-story` skill + GitHub Actions + Qase reporter | Built |
 | 9 | Failures classified; test problems healed after the user confirms, real defects never healed | `playwright-test-healer` agent, with the rules in `qa-story` | Built |
-| 0 | Slack message starts the process | | Planned |
+| 0 | A message with a story key in Slack `#qa-pipeline` starts the process; progress is posted in its thread | `qa-slack-trigger` skill (Slack connector) | Built |
 
 `/qa-story <BUG-KEY>` re-tests a fixed bug: it runs the bug's case again and, after the user confirms, closes the bug in Jira.
 
 Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read), `state.json` (Qase suite, case IDs, manual runs and bugs, so a re-run does not create duplicates) and `bugs/` (bug drafts). Screenshots and videos of manual runs stay in `evidence/`, which is git-ignored; the copies to share are in Qase.
+
+### Start from Slack (`/qa-slack-trigger`)
+
+Post a message with one story key (for example `SCRUM-6`) in `#qa-pipeline`. The `qa-slack-trigger` skill
+(`.claude/skills/qa-slack-trigger/SKILL.md`) takes only the key, and only from allowed Slack user IDs. It reacts
+👀 when it starts, ✅ when the run ends and ❌ when it stops on an error, and posts progress in the message's thread.
+
+- Approvals (Qase cases, bugs, push, healing) are given in Claude Code, never by replying in Slack.
+- It runs when `/qa-slack-trigger` is typed in Claude Code, or from a scheduled task in the Claude desktop app, which
+  only runs while the app is open and the computer is on.
+- Nothing secret is posted in Slack. Credentials in a story are never copied anywhere; the tests read them from `.env`.
 
 ## MCP servers (`.mcp.json`)
 
