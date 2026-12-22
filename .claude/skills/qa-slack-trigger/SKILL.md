@@ -61,6 +61,7 @@ Post a short reply (one or two lines, `QA pipeline:` first) in the same thread w
 
 | Moment | Reply |
 |---|---|
+| The story check needs an answer (step 1) | `Story check: <n> questions about <KEY>. Waiting for your answers in Claude Code.` |
 | The plan is ready for review (before step 3) | `Test plan ready: <n> cases (<a> automated, <m> manual), <d> possible defects. Waiting for your review in Claude Code.` |
 | A step waits for a yes (5, 7, 9, closing a bug) | `Waiting for your yes in Claude Code: <what>.` |
 | A Jira bug is created | `Bug <BUG-KEY> logged: <summary>.` with its link |

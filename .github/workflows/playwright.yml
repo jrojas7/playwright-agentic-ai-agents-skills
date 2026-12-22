@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+  schedule:
+    # Monday to Friday at 12:17 UTC (08:17 in UTC-4). GitHub may start it some minutes late.
+    - cron: '17 12 * * 1-5'
 jobs:
   test:
     timeout-minutes: 60
@@ -37,3 +40,14 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+  # The store can change when our code does not. Pushes and pull requests show their result on GitHub, so only the
+  # scheduled run needs an alert.
+  alert:
+    needs: test
+    if: ${{ always() && github.event_name == 'schedule' && needs.test.result != 'success' }}
+    permissions: {}
+    uses: ./.github/workflows/slack-alert.yml
+    with:
+      text: 'The scheduled test run did not pass. A test that was "expected to fail, but passed" means its bug may be fixed.'
+    secrets:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

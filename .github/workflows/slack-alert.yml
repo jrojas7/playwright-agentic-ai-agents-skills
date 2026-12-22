@@ -1,0 +1,34 @@
+name: Slack alert
+# Posts one message in Slack #qa-pipeline through an incoming webhook.
+# - playwright.yml calls it when the scheduled run does not pass.
+# - Run it by hand (Actions -> Slack alert -> Run workflow) to check that the webhook works.
+on:
+  workflow_call:
+    inputs:
+      text:
+        type: string
+        required: true
+    secrets:
+      SLACK_WEBHOOK_URL:
+        required: false
+  workflow_dispatch:
+permissions: {}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - name: Send the message
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        ALERT_TEXT: ${{ inputs.text || 'Test message. The Slack alert works; nothing failed.' }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        # A mention, so that Slack notifies this person. It is a Slack user ID, not a secret.
+        MENTION: <@U05C23N17MZ>
+      run: |
+        if [ -z "$SLACK_WEBHOOK_URL" ]; then
+          echo "::error::The SLACK_WEBHOOK_URL secret is not set, so no Slack message was sent."
+          exit 1
+        fi
+        payload=$(node -p 'const e = process.env; JSON.stringify({ text: `${e.MENTION} QA pipeline: ${e.ALERT_TEXT} <${e.RUN_URL}|Open the run>` })')
+        curl --fail --silent --show-error --retry 3 -H 'Content-Type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
