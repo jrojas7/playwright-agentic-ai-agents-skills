@@ -10,7 +10,7 @@ interface Fixtures {
   header: HeaderComponent;
   /** Store home page, already opened. */
   homePage: HomePage;
-  /** Not opened: reached through the header's "Sign in". */
+  /** Login page, already opened. */
   loginPage: LoginPage;
   /** Registration page, already opened. */
   registrationPage: RegistrationPage;
@@ -28,7 +28,9 @@ export const test = base.extend<Fixtures>({
     await use(homePage);
   },
   loginPage: async ({ page }, use) => {
-    await use(new LoginPage(page));
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    await use(loginPage);
   },
   registrationPage: async ({ page }, use) => {
     const registrationPage = new RegistrationPage(page);

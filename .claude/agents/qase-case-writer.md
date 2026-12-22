@@ -48,7 +48,9 @@ to-be-automated) and list the case under "Assumptions" in your report.
    - `automation`: `To be automated` or `Manual`, from the CASE INFO line
    - `status`: `Actual`
    - `description`: what the case proves, the AC it covers, the story key and `jiraUrl`, and the automation reason.
-     When `Assumed` is not `none`, add a line `Assumed, not stated in the story: <text>`
+     When `Assumed` is not `none`, add a line `Assumed, not stated in the story: <text>`. The plan counts the
+     CASE INFO line as step 1, but it is not a Qase step: subtract 1 from every step number in that text, so
+     "step 5" in the plan becomes "step 4" in Qase.
    - `steps` (classic): one Qase step per plan step, in order (never merge plan steps). `action` = the step,
      `data` = the test data used in that step (if any), `expected_result` = the step's expectations joined with
      line breaks
