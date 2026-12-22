@@ -67,13 +67,20 @@ The browsers' own validation texts (`native-messages.data.json`) are confirmed o
 | `LOGIN_EMAIL`, `LOGIN_PASSWORD`, `LOGIN_DISPLAY_NAME` | Login tests | `.env` locally, GitHub secrets in CI |
 | `QASE_API_TOKEN` | Qase MCP server (Claude Code) | Windows user environment variable (see below) |
 | `QASE_API_TOKEN` (secret) | Qase reporter in CI: sends results to a run in project `TSTORE` | GitHub secret; the workflow passes it as `QASE_TESTOPS_API_TOKEN`. Local runs never report to Qase. |
+| `SLACK_WEBHOOK_URL` (secret) | Slack alert when the scheduled CI run does not pass | GitHub secret only. Anyone who has this URL can post in the channel; never commit it. |
 
 ## CI
 
-`.github/workflows/playwright.yml` runs on every push and pull request to `main`/`master`, and on demand: lint,
-type-check, then all tests on the five projects. It needs, in the repository's Settings -> Secrets and variables ->
-Actions: the variable `BASE_URL`, the secrets `LOGIN_EMAIL`, `LOGIN_PASSWORD` and `LOGIN_DISPLAY_NAME` (login tests),
-and the secret `QASE_API_TOKEN` for Qase results. The HTML report is kept as the `playwright-report` artifact.
+`.github/workflows/playwright.yml` runs on every push and pull request to `main`/`master`, on demand, and from Monday
+to Friday at 12:17 UTC (08:17 in UTC-4), because the store can change when our code does not: lint, type-check, then
+all tests on the five projects. It needs, in the repository's Settings -> Secrets and variables -> Actions: the
+variable `BASE_URL`, the secrets `LOGIN_EMAIL`, `LOGIN_PASSWORD` and `LOGIN_DISPLAY_NAME` (login tests), the secret
+`QASE_API_TOKEN` for Qase results, and the secret `SLACK_WEBHOOK_URL` for the alert below. The HTML report is kept as
+the `playwright-report` artifact.
+
+When the scheduled run does not pass, `.github/workflows/slack-alert.yml` posts a message with a link to the run in
+`#qa-pipeline`. To check the webhook, run that workflow by hand: Actions -> Slack alert -> Run workflow. GitHub turns off
+scheduled runs in a public repository after 60 days without activity; turn them on again from the Actions page.
 
 **The `LOGIN_*` account must be a throwaway one:** a made-up `@example.com` email and a password used nowhere else. The
 HTML report records every typed value, so anyone who can download the artifact can read this login.
@@ -84,14 +91,14 @@ The `qa-story` skill (`.claude/skills/qa-story/SKILL.md`) runs the QA process fo
 
 | Step | What happens | Done by | Status |
 |---|---|---|---|
-| 1 | Read the story and number its acceptance criteria | `qa-story` skill (Atlassian MCP) | Built |
+| 1 | Read the story, number its acceptance criteria and check the story for problems (credentials, contradictions, weak checks) before planning | `qa-story` skill (Atlassian MCP) | Built |
 | 2 | Test plan saved to `specs/<key>-<feature>.plan.md`; the user reviews it, with every expected result the story does not state, before step 3 | `playwright-test-planner` agent | Built |
 | 3 | Cases created in Qase project `TSTORE`, one suite per feature, linked to the story | `qase-case-writer` agent | Built |
 | 4 | Manual cases run in the browser; video, a screenshot per step and results in a Qase run `Manual <KEY> <date>` | `manual-test-runner` agent (Playwright script + Qase MCP), checked by `qa-story` | Built |
 | 5 | Failures drafted as Jira bugs, created after the user confirms, linked to the story and the Qase case, with a screenshot attached | `qa-story` skill (Atlassian MCP) | Built |
 | 6 | Automated tests in `tests/ui/`, one per automated Qase case | `playwright-test-generator` agent + `framework-conventions` skill | Built |
 | 7 | Branch, commit and pull request, after the user confirms | `qa-story` skill | Built |
-| 8 | CI result checked, flaky tests listed; results in a Qase run; cases set to *Automated* after the merge | `qa-story` skill + GitHub Actions + Qase reporter | Built |
+| 8 | CI result checked, every retried test listed; results in a Qase run; cases set to *Automated* after the merge | `qa-story` skill + GitHub Actions + Qase reporter | Built |
 | 9 | Failures classified; test problems healed after the user confirms, real defects never healed | `playwright-test-healer` agent, with the rules in `qa-story` | Built |
 | 0 | A message with a story key in Slack `#qa-pipeline` starts the process; progress is posted in its thread | `qa-slack-trigger` skill (Slack connector) | Built |
 
