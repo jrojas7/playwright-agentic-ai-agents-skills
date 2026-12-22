@@ -34,6 +34,8 @@ generated tests into this structure. Each automated test carries its Qase case i
 |---|---|---|---|---|
 | Registration | `tests/ui/registration.spec.ts` (24 tests, `TSTORE-1` to `TSTORE-24`) | SCRUM-1 (`@scrum-1`, `@ac1`-`@ac6`) | `registration.page.ts`, `customer-form.component.ts`, `header.component.ts`, `home.page.ts`, `login.page.ts` | `registration.data.json`, `native-messages.data.json` |
 
+| Login | `tests/ui/login.spec.ts` (12 tests, `TSTORE-27` to `TSTORE-38`) | SCRUM-6 (`@scrum-6`, `@login-ac1`-`@login-ac4`) | `login.page.ts`, `header.component.ts`, `home.page.ts` | `login.data.json`, `native-messages.data.json`; account from `LOGIN_*` |
+
 `TSTORE-25` (script in First name) and `TSTORE-26` (layout and usability) are manual cases. Last manual run
 (Qase run 7, 2026-12-19): `TSTORE-25` passed; `TSTORE-26` failed on its last step: after an error in another field, Birthdate comes back
 as `1990-05-31` instead of `05/31/1990` ([SCRUM-9](https://test-lab-jc.atlassian.net/browse/SCRUM-9)).
@@ -47,6 +49,11 @@ turns red ("expected to fail, but passed") when it is fixed: then remove the mar
 | Qase case | Story / AC | Bug | Test | What the site does |
 |---|---|---|---|---|
 | `TSTORE-5` | SCRUM-1 AC2 | [SCRUM-8](https://test-lab-jc.atlassian.net/browse/SCRUM-8) | `requires a Social title` | Creates the account when no Social title is selected; the story says it is required. |
+| `TSTORE-32`, `TSTORE-36` | SCRUM-6 AC4 | [SCRUM-10](https://test-lab-jc.atlassian.net/browse/SCRUM-10) | `blocks the submit when the password has 5 characters` / `73 characters` | The login password field only requires 5 characters (`pattern=".{5,}"`) and has no maximum, so 5- and 73-character passwords are sent and the store answers "Authentication failed."; the story says 6 to 72 characters are enforced with "Please match the requested format." |
+
+The successful login test (`TSTORE-27`) is skipped on Mobile Chrome and Mobile Safari: after login the mobile header
+shows only an account icon, with no "Sign out" link and no name text, while the story describes the desktop header.
+Whether that is a defect is an open question for the story owner.
 
 The browsers' own validation texts (`native-messages.data.json`) are confirmed on all five projects by CI run
 "CI main #1". On the Windows machine where these tests were written, Playwright's WebKit does not start (missing
@@ -65,8 +72,11 @@ The browsers' own validation texts (`native-messages.data.json`) are confirmed o
 
 `.github/workflows/playwright.yml` runs on every push and pull request to `main`/`master`, and on demand: lint,
 type-check, then all tests on the five projects. It needs, in the repository's Settings -> Secrets and variables ->
-Actions: the variable `BASE_URL`, the secrets `LOGIN_EMAIL`/`LOGIN_PASSWORD` only once login tests are added, and the
-secret `QASE_API_TOKEN` for Qase results. The HTML report is kept as the `playwright-report` artifact.
+Actions: the variable `BASE_URL`, the secrets `LOGIN_EMAIL`, `LOGIN_PASSWORD` and `LOGIN_DISPLAY_NAME` (login tests),
+and the secret `QASE_API_TOKEN` for Qase results. The HTML report is kept as the `playwright-report` artifact.
+
+**The `LOGIN_*` account must be a throwaway one:** a made-up `@example.com` email and a password used nowhere else. The
+HTML report records every typed value, so anyone who can download the artifact can read this login.
 
 ## QA process (`/qa-story <JIRA-KEY>`)
 
@@ -83,11 +93,22 @@ The `qa-story` skill (`.claude/skills/qa-story/SKILL.md`) runs the QA process fo
 | 7 | Branch, commit and pull request, after the user confirms | `qa-story` skill | Built |
 | 8 | CI result checked, flaky tests listed; results in a Qase run; cases set to *Automated* after the merge | `qa-story` skill + GitHub Actions + Qase reporter | Built |
 | 9 | Failures classified; test problems healed after the user confirms, real defects never healed | `playwright-test-healer` agent, with the rules in `qa-story` | Built |
-| 0 | Slack message starts the process | | Planned |
+| 0 | A message with a story key in Slack `#qa-pipeline` starts the process; progress is posted in its thread | `qa-slack-trigger` skill (Slack connector) | Built |
 
 `/qa-story <BUG-KEY>` re-tests a fixed bug: it runs the bug's case again and, after the user confirms, closes the bug in Jira.
 
 Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read), `state.json` (Qase suite, case IDs, manual runs and bugs, so a re-run does not create duplicates) and `bugs/` (bug drafts). Screenshots and videos of manual runs stay in `evidence/`, which is git-ignored; the copies to share are in Qase.
+
+### Start from Slack (`/qa-slack-trigger`)
+
+Post a message with one story key (for example `SCRUM-6`) in `#qa-pipeline`. The `qa-slack-trigger` skill
+(`.claude/skills/qa-slack-trigger/SKILL.md`) takes only the key, and only from allowed Slack user IDs. It reacts
+👀 when it starts, ✅ when the run ends and ❌ when it stops on an error, and posts progress in the message's thread.
+
+- Approvals (Qase cases, bugs, push, healing) are given in Claude Code, never by replying in Slack.
+- It runs when `/qa-slack-trigger` is typed in Claude Code, or from a scheduled task in the Claude desktop app, which
+  only runs while the app is open and the computer is on.
+- Nothing secret is posted in Slack. Credentials in a story are never copied anywhere; the tests read them from `.env`.
 
 ## MCP servers (`.mcp.json`)
 

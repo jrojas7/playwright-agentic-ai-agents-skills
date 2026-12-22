@@ -1,13 +1,15 @@
 {
-  "$comment": "Text of the browser's own validation messages on Firefox and WebKit. Chromium's text is in each data row ('message') because it includes the typed value. The Firefox texts have not been confirmed in a real run on this machine.",
+  "$comment": "Text of the browser's own validation messages on Firefox and WebKit. Chromium's text is in each data row ('message') because it includes the typed value. The Firefox texts have not been confirmed in a real run on this machine. patternMismatch (SCRUM-6 login password) is not yet confirmed on Firefox and WebKit.",
   "firefox": {
     "requiredField": "Please fill out this field.",
     "requiredCheckbox": "Please check this box if you want to proceed.",
-    "invalidEmail": "Please enter an email address."
+    "invalidEmail": "Please enter an email address.",
+    "patternMismatch": "Please match the requested format."
   },
   "webkit": {
     "requiredField": "Fill out this field",
     "requiredCheckbox": "Select this checkbox",
-    "invalidEmail": "Enter an email address"
+    "invalidEmail": "Enter an email address",
+    "patternMismatch": "Match the requested format"
   }
 }

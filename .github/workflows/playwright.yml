@@ -12,6 +12,9 @@ jobs:
     env:
       # Repository settings -> Secrets and variables -> Actions.
       BASE_URL: ${{ vars.BASE_URL }}
+      LOGIN_EMAIL: ${{ secrets.LOGIN_EMAIL }}
+      LOGIN_PASSWORD: ${{ secrets.LOGIN_PASSWORD }}
+      LOGIN_DISPLAY_NAME: ${{ secrets.LOGIN_DISPLAY_NAME }}
       QASE_TESTOPS_API_TOKEN: ${{ secrets.QASE_API_TOKEN }}
     steps:
     - uses: actions/checkout@v4

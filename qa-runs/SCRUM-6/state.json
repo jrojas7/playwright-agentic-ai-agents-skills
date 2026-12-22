@@ -1,0 +1,151 @@
+{
+  "story": "SCRUM-6",
+  "jiraUrl": "https://test-lab-jc.atlassian.net/browse/SCRUM-6",
+  "qaseProject": "TSTORE",
+  "plan": "specs/scrum-6-login.plan.md",
+  "suites": [
+    {
+      "id": 2,
+      "title": "Login"
+    }
+  ],
+  "jiraLinked": true,
+  "jiraLinkError": null,
+  "cases": [
+    {
+      "qaseId": 27,
+      "title": "Successful login with valid credentials redirects to the account home",
+      "suite": "Login",
+      "ac": [
+        "AC1",
+        "AC1.1",
+        "AC1.2",
+        "AC1.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 28,
+      "title": "Wrong email with a valid password shows Authentication failed",
+      "suite": "Login",
+      "ac": [
+        "AC2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 29,
+      "title": "Valid email with a wrong password shows Authentication failed",
+      "suite": "Login",
+      "ac": [
+        "AC3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 30,
+      "title": "Email without @ is rejected with the native format message",
+      "suite": "Login",
+      "ac": [
+        "AC4.1"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 31,
+      "title": "Email with nothing after @ is rejected with the native format message",
+      "suite": "Login",
+      "ac": [
+        "AC4.2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 32,
+      "title": "Rejects a 5-character password (one below the 6-character minimum)",
+      "suite": "Login",
+      "ac": [
+        "AC4.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 33,
+      "title": "Rejects a 4-character password (below the minimum)",
+      "suite": "Login",
+      "ac": [
+        "AC4.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 34,
+      "title": "Accepts a 6-character password format (at the minimum) and fails authentication on a wrong value",
+      "suite": "Login",
+      "ac": [
+        "AC4.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 35,
+      "title": "Accepts a 72-character password format (at the maximum) and fails authentication on a wrong value",
+      "suite": "Login",
+      "ac": [
+        "AC4.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 36,
+      "title": "Rejects a 73-character password (one above the 72-character maximum)",
+      "suite": "Login",
+      "ac": [
+        "AC4.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 37,
+      "title": "Empty email is blocked as a required field",
+      "suite": "Login",
+      "ac": [
+        "AC4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 38,
+      "title": "Empty password is blocked as a required field",
+      "suite": "Login",
+      "ac": [
+        "AC4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    }
+  ],
+  "bugs": [
+    {
+      "key": "SCRUM-10",
+      "url": "https://test-lab-jc.atlassian.net/browse/SCRUM-10",
+      "summary": "Login: 5- and 73-character passwords are not blocked with \"Please match the requested format.\" (6 to 72 characters required)",
+      "qaseCase": [
+        32,
+        36
+      ],
+      "draft": "qa-runs/SCRUM-6/bugs/login-password-length-not-enforced.md"
+    }
+  ]
+}

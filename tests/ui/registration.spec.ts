@@ -26,8 +26,8 @@ test.describe('Registration', { tag: '@scrum-1' }, () => {
     test(
       'opens the registration form from Sign in -> "No account? Create one here"',
       { tag: '@ac1', annotation: qaseCase(formFromSignIn.qaseId) },
-      async ({ homePage, loginPage }) => {
-        await homePage.header.signIn();
+      async ({ homePage }) => {
+        const loginPage = await homePage.header.signIn();
         const registrationPage = await loginPage.openRegistration();
 
         await registrationPage.expectOpened();

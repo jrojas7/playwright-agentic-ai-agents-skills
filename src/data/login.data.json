@@ -1,0 +1,177 @@
+{
+  "$comment": "SCRUM-6 login data. In overrides, a missing key uses the account from .env (LOGIN_EMAIL / LOGIN_PASSWORD), null leaves the field empty. Wrong values are fixed, non-personal strings. qaseId is the case number in Qase project TSTORE. message is Chromium's text; other browsers take theirs from native-messages.data.json by reason. bug marks a logged defect: the test is an expected failure until it is fixed.",
+  "validLogin": {
+    "qaseId": 27,
+    "tags": [
+      "@smoke",
+      "@login-ac1"
+    ]
+  },
+  "authenticationFailed": "Authentication failed.",
+  "rejected": [
+    {
+      "name": "a wrong email with the valid password",
+      "qaseId": 28,
+      "overrides": {
+        "email": "incorrectUser@test.com"
+      },
+      "tags": [
+        "@login-ac2",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "the valid email with a wrong password",
+      "qaseId": 29,
+      "overrides": {
+        "password": "incorrectPassword"
+      },
+      "tags": [
+        "@login-ac3",
+        "@negative",
+        "@password"
+      ]
+    },
+    {
+      "name": "a wrong 6-character password (format accepted at the minimum)",
+      "qaseId": 34,
+      "overrides": {
+        "password": "abcdef"
+      },
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@password"
+      ]
+    },
+    {
+      "name": "a wrong 72-character password (format accepted at the maximum)",
+      "qaseId": 35,
+      "overrides": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@password"
+      ]
+    }
+  ],
+  "blockedByBrowser": [
+    {
+      "name": "the email has no '@'",
+      "qaseId": 30,
+      "overrides": {
+        "email": "loginuser"
+      },
+      "invalidField": "email",
+      "reason": "invalidEmail",
+      "message": "Please include an '@' in the email address. 'loginuser' is missing an '@'.",
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "the email has nothing after '@'",
+      "qaseId": 31,
+      "overrides": {
+        "email": "loginuser@"
+      },
+      "invalidField": "email",
+      "reason": "invalidEmail",
+      "message": "Please enter a part following '@'. 'loginuser@' is incomplete.",
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "the password has 5 characters (one below the 6-character minimum)",
+      "qaseId": 32,
+      "overrides": {
+        "password": "12345"
+      },
+      "invalidField": "password",
+      "reason": "patternMismatch",
+      "message": "Please match the requested format.",
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@negative",
+        "@password"
+      ],
+      "bug": "SCRUM-10: the login form submits a 5-character password"
+    },
+    {
+      "name": "the password has 4 characters (below the minimum)",
+      "qaseId": 33,
+      "overrides": {
+        "password": "1234"
+      },
+      "invalidField": "password",
+      "reason": "patternMismatch",
+      "message": "Please match the requested format.",
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@negative",
+        "@password"
+      ]
+    },
+    {
+      "name": "the password has 73 characters (one above the 72-character maximum)",
+      "qaseId": 36,
+      "overrides": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "invalidField": "password",
+      "reason": "patternMismatch",
+      "message": "Please match the requested format.",
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@negative",
+        "@password"
+      ],
+      "bug": "SCRUM-10: the login form submits a 73-character password"
+    },
+    {
+      "name": "the email is empty",
+      "qaseId": 37,
+      "overrides": {
+        "email": null
+      },
+      "invalidField": "email",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "the password is empty",
+      "qaseId": 38,
+      "overrides": {
+        "password": null
+      },
+      "invalidField": "password",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@login-ac4",
+        "@validation",
+        "@negative",
+        "@password"
+      ]
+    }
+  ]
+}
