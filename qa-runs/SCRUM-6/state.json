@@ -147,5 +147,11 @@
       ],
       "draft": "qa-runs/SCRUM-6/bugs/login-password-length-not-enforced.md"
     }
-  ]
+  ],
+  "report": {
+    "pageId": "721132",
+    "url": "https://test-lab-jc.atlassian.net/wiki/spaces/QA/pages/721132",
+    "version": 1,
+    "date": "2026-12-30"
+  }
 }

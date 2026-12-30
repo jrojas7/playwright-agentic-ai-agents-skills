@@ -1,0 +1,37 @@
+<div data-type="panel-warning"><p><strong>Passed with one open defect.</strong> Login works and wrong credentials are rejected. The password length rule (AC4) is not enforced for 5 and 73 characters: <a href="https://test-lab-jc.atlassian.net/browse/SCRUM-10">SCRUM-10</a>, priority Medium. Until it is fixed, the story's Definition of Done is not fully met.</p></div>
+<p>Results from <a href="https://github.com/jrojas7/playwright-agentic-ai-agents-skills/actions/runs/52601144956">the CI run on main</a> of <time datetime="2026-12-29">December 29, 2026</time>. Application: PrestaShop demo store, a public practice site.</p>
+<h2>Coverage by acceptance criterion</h2>
+<table><thead><tr><th>Criterion</th><th>Qase cases</th><th>Result</th></tr></thead><tbody>
+<tr><td>AC1 - Successful login</td><td>TSTORE-27</td><td><span data-type="status" data-color="green">Passed</span> on desktop; not checked on mobile</td></tr>
+<tr><td>AC2 - Wrong email</td><td>TSTORE-28</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC3 - Wrong password</td><td>TSTORE-29</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC4 - Email format</td><td>TSTORE-30, 31</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC4 - Password of 6 to 72 characters</td><td>TSTORE-32 to 36</td><td><span data-type="status" data-color="red">Not met</span> 4, 6 and 72 characters pass; 5 (TSTORE-32) and 73 (TSTORE-36) fail</td></tr>
+<tr><td>Extra - Empty email, empty password</td><td>TSTORE-37, 38</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+</tbody></table>
+<h2>Automated results by browser</h2>
+<table><thead><tr><th>Browser</th><th>Passed</th><th>Failed (SCRUM-10)</th><th>Skipped</th></tr></thead><tbody>
+<tr><td>Chromium</td><td>10</td><td>2</td><td>0</td></tr>
+<tr><td>Firefox</td><td>10</td><td>2</td><td>0</td></tr>
+<tr><td>WebKit (Safari)</td><td>10</td><td>2</td><td>0</td></tr>
+<tr><td>Mobile Chrome</td><td>9</td><td>2</td><td>1</td></tr>
+<tr><td>Mobile Safari</td><td>9</td><td>2</td><td>1</td></tr>
+<tr><td><strong>Total (60)</strong></td><td><strong>48</strong></td><td><strong>10</strong></td><td><strong>2</strong></td></tr>
+</tbody></table>
+<p>The 10 failures are the two SCRUM-10 cases on five browsers. They are marked as expected failures, so CI stays green while the defect is open and turns red when it is fixed. No test needed a retry. There are no manual cases for this story.</p>
+<h2>Defects</h2>
+<table><thead><tr><th>Bug</th><th>What happens</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+<tr><td><a href="https://test-lab-jc.atlassian.net/browse/SCRUM-10">SCRUM-10</a></td><td>Passwords of 5 and 73 characters are sent to the store instead of being blocked with "Please match the requested format."</td><td>Medium</td><td>To Do</td></tr>
+</tbody></table>
+<h2>Open question for the story owner</h2>
+<ul><li><p>After login, the mobile layout shows only an account icon, with no "Sign out" link and no user name. The story describes the desktop header. Is this a defect? Until this is decided, TSTORE-27 is skipped on both mobile browsers.</p></li></ul>
+<h2>Not covered</h2>
+<ul><li><p>Signing out, password recovery and account lockout: not in the story.</p></li><li><p>Whether the server itself applies a password length limit.</p></li></ul>
+<h2>Links</h2>
+<ul>
+<li><p>Story: <a href="https://test-lab-jc.atlassian.net/browse/SCRUM-6">SCRUM-6 in Jira</a></p></li>
+<li><p>Results: <a href="https://app.qase.io/run/TSTORE/dashboard/21">Qase run 21</a> (Qase keeps runs for 30 days)</p></li>
+<li><p>Test plan: <a href="https://github.com/jrojas7/playwright-agentic-ai-agents-skills/blob/main/specs/scrum-6-login.plan.md">scrum-6-login.plan.md</a></p></li>
+<li><p>Automated tests: <a href="https://github.com/jrojas7/playwright-agentic-ai-agents-skills/blob/main/tests/ui/login.spec.ts">login.spec.ts</a>, added in <a href="https://github.com/jrojas7/playwright-agentic-ai-agents-skills/pull/5">pull request 5</a></p></li>
+</ul>
+<p><em>Prepared by the QA pipeline (Claude Code) and reviewed by a person before publishing.</em></p>
