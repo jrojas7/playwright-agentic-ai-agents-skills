@@ -7,6 +7,8 @@ dotenv.config({ path: path.resolve(__dirname, '.env'), quiet: true });
 
 // Results go to a Qase run (project TSTORE) only from CI, so local runs do not create runs in Qase.
 const qaseToken = process.env.CI ? process.env.QASE_TESTOPS_API_TOKEN : undefined;
+// The CI workflow creates one run for all its browser jobs and completes it at the end.
+const sharedRunId = Number(process.env.QASE_SHARED_RUN_ID) || undefined;
 const qaseReporter: ReporterDescription[] = qaseToken
   ? [
       [
@@ -17,7 +19,9 @@ const qaseReporter: ReporterDescription[] = qaseToken
             api: { token: qaseToken },
             project: 'TSTORE',
             uploadAttachments: true,
-            run: { title: `CI ${process.env.GITHUB_REF_NAME ?? ''} #${process.env.GITHUB_RUN_NUMBER ?? ''}`, complete: true },
+            run: sharedRunId
+              ? { id: sharedRunId, complete: false }
+              : { title: `CI ${process.env.GITHUB_REF_NAME ?? ''} #${process.env.GITHUB_RUN_NUMBER ?? ''}`, complete: true },
           },
         },
       ],

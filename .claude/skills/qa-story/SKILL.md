@@ -222,7 +222,8 @@ its old commit again.
 1. When the run has finished, read its result for the branch's latest commit (the repository is public:
    `https://api.github.com/repos/<owner>/<repo>/actions/runs?branch=<branch>`). Do not poll in a loop.
 2. Find the run `CI <ref> #<n>` in Qase (`qase_list`, entity `run`) and list its failed results with their case IDs.
-   A test marked `test.fail` for a logged bug is not a new failure.
+   A test marked `test.fail` for a logged bug is not a new failure. The five browser jobs share that run; if there are
+   several runs with the same title (Qase did not answer, or "Re-run failed jobs"), read them all.
    Then list **every retried test**: CI retries a failed test twice, so a retry can hide a problem while CI stays green.
    Search the whole log: `gh run view <run id> --log | grep "(retry #"`. Do not use only the "flaky" list at the end: it
    leaves out a `test.fail` test whose first attempt broke for another reason (for example a lost connection). For each

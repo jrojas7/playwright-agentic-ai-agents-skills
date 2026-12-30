@@ -84,10 +84,12 @@ The browsers' own validation texts (`native-messages.data.json`) are confirmed o
 
 `.github/workflows/playwright.yml` runs on every push and pull request to `main`/`master`, on demand, and from Monday
 to Friday at 12:17 UTC (08:17 in UTC-4), because the store can change when our code does not: lint, type-check, then
-all tests on the five projects. It needs, in the repository's Settings -> Secrets and variables -> Actions: the
+all tests on the five projects, one parallel job per project. The last job, `test`, passes only when all the others
+passed; the branch rule `Protect main` requires a check with that name, so do not rename it. All jobs send their results
+to one Qase run; after "Re-run failed jobs", each repeated job creates its own run. The workflow needs, in the repository's Settings -> Secrets and variables -> Actions: the
 variable `BASE_URL`, the secrets `LOGIN_EMAIL`, `LOGIN_PASSWORD` and `LOGIN_DISPLAY_NAME` (login tests), the secret
-`QASE_API_TOKEN` for Qase results, and the secret `SLACK_WEBHOOK_URL` for the alert below. The HTML report is kept as
-the `playwright-report` artifact.
+`QASE_API_TOKEN` for Qase results, and the secret `SLACK_WEBHOOK_URL` for the alert below. Each project's HTML
+report is kept as an artifact, `playwright-report-<project>`.
 
 When the scheduled run does not pass, `.github/workflows/slack-alert.yml` posts a message with a link to the run in
 `#qa-pipeline`. To check the webhook, run that workflow by hand: Actions -> Slack alert -> Run workflow. GitHub turns off

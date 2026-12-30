@@ -9,16 +9,12 @@ on:
     # Monday to Friday at 12:17 UTC (08:17 in UTC-4). GitHub may start it some minutes late.
     - cron: '17 12 * * 1-5'
 jobs:
-  test:
-    timeout-minutes: 60
+  checks:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
-    env:
-      # Repository settings -> Secrets and variables -> Actions.
-      BASE_URL: ${{ vars.BASE_URL }}
-      LOGIN_EMAIL: ${{ secrets.LOGIN_EMAIL }}
-      LOGIN_PASSWORD: ${{ secrets.LOGIN_PASSWORD }}
-      LOGIN_DISPLAY_NAME: ${{ secrets.LOGIN_DISPLAY_NAME }}
-      QASE_TESTOPS_API_TOKEN: ${{ secrets.QASE_API_TOKEN }}
+    outputs:
+      qase_run_id: ${{ steps.qase.outputs.id }}
+      attempt: ${{ github.run_attempt }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -30,16 +26,95 @@ jobs:
       run: npm run lint
     - name: Type-check
       run: npm run typecheck
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+    # All browser jobs report to this run. If Qase does not answer, the tests still run and each job creates its own run.
+    - name: Create the Qase run
+      id: qase
+      env:
+        QASE_TOKEN: ${{ secrets.QASE_API_TOKEN }}
+        RUN_TITLE: 'CI ${{ github.ref_name }} #${{ github.run_number }}'
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        if [ -z "$QASE_TOKEN" ]; then
+          echo "::notice::No QASE_API_TOKEN secret, so no results are sent to Qase."
+          exit 0
+        fi
+        body=$(jq -n --arg title "$RUN_TITLE" --arg url "$RUN_URL" '{title: $title, description: ("GitHub Actions: " + $url), is_autotest: true}')
+        id=$(curl --fail --silent --show-error --max-time 30 -H "Token: $QASE_TOKEN" -H 'Content-Type: application/json' \
+          --data "$body" https://api.qase.io/v1/run/TSTORE | jq -r '.result.id // empty') || id=''
+        if [ -z "$id" ]; then
+          echo "::warning::The shared Qase run was not created. Each browser job creates its own run."
+        fi
+        echo "id=$id" >> "$GITHUB_OUTPUT"
+
+  browsers:
+    name: ${{ matrix.project }}
+    needs: checks
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    strategy:
+      # One browser failing must not hide the results of the others.
+      fail-fast: false
+      matrix:
+        include:
+        - { project: chromium, browser: chromium, artifact: chromium }
+        - { project: firefox, browser: firefox, artifact: firefox }
+        - { project: webkit, browser: webkit, artifact: webkit }
+        - { project: Mobile Chrome, browser: chromium, artifact: mobile-chrome }
+        - { project: Mobile Safari, browser: webkit, artifact: mobile-safari }
+    env:
+      # Repository settings -> Secrets and variables -> Actions.
+      BASE_URL: ${{ vars.BASE_URL }}
+      LOGIN_EMAIL: ${{ secrets.LOGIN_EMAIL }}
+      LOGIN_PASSWORD: ${{ secrets.LOGIN_PASSWORD }}
+      LOGIN_DISPLAY_NAME: ${{ secrets.LOGIN_DISPLAY_NAME }}
+      QASE_TESTOPS_API_TOKEN: ${{ secrets.QASE_API_TOKEN }}
+      # Empty after "Re-run failed jobs": the shared run is already closed, so the job creates its own run.
+      QASE_SHARED_RUN_ID: ${{ needs.checks.outputs.attempt == github.run_attempt && needs.checks.outputs.qase_run_id || '' }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install the browser
+      run: npx playwright install --with-deps ${{ matrix.browser }}
     - name: Run Playwright tests
-      run: npx playwright test
+      run: npx playwright test --project="${{ matrix.project }}"
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
-        name: playwright-report
+        name: playwright-report-${{ matrix.artifact }}
         path: playwright-report/
         retention-days: 30
+        # "Re-run failed jobs" uploads the same name again.
+        overwrite: true
+
+  # The branch rule "Protect main" requires a check named "test": do not rename this job. It passes only when the checks
+  # and every browser passed. It always runs, because GitHub counts a skipped required check as passed.
+  test:
+    needs: [checks, browsers]
+    if: ${{ always() }}
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+    - name: Complete the Qase run
+      if: ${{ needs.checks.outputs.qase_run_id != '' && needs.checks.outputs.attempt == github.run_attempt }}
+      env:
+        QASE_TOKEN: ${{ secrets.QASE_API_TOKEN }}
+        QASE_RUN_ID: ${{ needs.checks.outputs.qase_run_id }}
+      run: |
+        curl --fail --silent --show-error --retry 3 --max-time 30 -X POST -H "Token: $QASE_TOKEN" \
+          "https://api.qase.io/v1/run/TSTORE/$QASE_RUN_ID/complete" \
+          || echo "::warning::Qase run $QASE_RUN_ID was not completed. Complete it by hand in Qase."
+    - name: Check the results
+      env:
+        CHECKS: ${{ needs.checks.result }}
+        BROWSERS: ${{ needs.browsers.result }}
+      run: |
+        echo "checks: $CHECKS, browsers: $BROWSERS"
+        [ "$CHECKS" = success ] && [ "$BROWSERS" = success ]
+
   # The store can change when our code does not. Pushes and pull requests show their result on GitHub, so only the
   # scheduled run needs an alert.
   alert:
