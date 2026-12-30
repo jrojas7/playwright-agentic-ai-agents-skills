@@ -1,15 +1,19 @@
 {
-  "$comment": "Text of the browser's own validation messages on Firefox and WebKit. Chromium's text is in each data row ('message') because it includes the typed value. The Firefox texts have not been confirmed in a real run on this machine. patternMismatch (SCRUM-6 login password) is not yet confirmed on Firefox and WebKit.",
+  "$comment": "Text of the browser's own validation messages on Firefox and WebKit. Chromium's text is in each data row ('message') because it includes the typed value. The Firefox texts have not been confirmed in a real run on this machine. patternMismatch (SCRUM-6 login password) is not yet confirmed on Firefox and WebKit. requiredSelection and tooShort (SCRUM-7 address) are not yet confirmed on WebKit.",
   "firefox": {
     "requiredField": "Please fill out this field.",
     "requiredCheckbox": "Please check this box if you want to proceed.",
     "invalidEmail": "Please enter an email address.",
-    "patternMismatch": "Please match the requested format."
+    "patternMismatch": "Please match the requested format.",
+    "requiredSelection": "Please select an item in the list.",
+    "tooShort": "Please use at least 5 characters (you are currently using 4 characters)."
   },
   "webkit": {
     "requiredField": "Fill out this field",
     "requiredCheckbox": "Select this checkbox",
     "invalidEmail": "Enter an email address",
-    "patternMismatch": "Match the requested format"
+    "patternMismatch": "Match the requested format",
+    "requiredSelection": "Select an item in the list",
+    "tooShort": "Use at least 5 characters"
   }
 }

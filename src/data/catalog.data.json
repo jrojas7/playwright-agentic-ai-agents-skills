@@ -1,0 +1,93 @@
+{
+  "$comment": "SCRUM-7 catalog data. The whole list is compared, not only the first and last product. Products with the same price have no fixed order, so price rows check the prices and the one product with a unique price. The mobile layout words the product count differently.",
+  "art": {
+    "path": "/index.php?id_category=9&controller=category",
+    "productCount": {
+      "desktop": "There are 7 products.",
+      "mobile": "Showing 1-7 of 7 item(s)"
+    },
+    "defaultSort": "Relevance"
+  },
+  "sortedByName": [
+    {
+      "option": "Name, A to Z",
+      "qaseId": 42,
+      "tags": [
+        "@purchase-ac4",
+        "@sorting"
+      ],
+      "names": [
+        "Brown bear - Vector graphics",
+        "Hummingbird - Vector graphics",
+        "Mountain fox - Vector graphics",
+        "Pack Mug + Framed poster",
+        "The adventure begins Framed poster",
+        "The best is yet to come' Framed poster",
+        "Today is a good day Framed poster"
+      ]
+    },
+    {
+      "option": "Name, Z to A",
+      "qaseId": 43,
+      "tags": [
+        "@purchase-ac4",
+        "@sorting"
+      ],
+      "names": [
+        "Today is a good day Framed poster",
+        "The best is yet to come' Framed poster",
+        "The adventure begins Framed poster",
+        "Pack Mug + Framed poster",
+        "Mountain fox - Vector graphics",
+        "Hummingbird - Vector graphics",
+        "Brown bear - Vector graphics"
+      ]
+    }
+  ],
+  "sortedByPrice": [
+    {
+      "option": "Price, low to high",
+      "qaseId": 44,
+      "tags": [
+        "@purchase-ac4",
+        "@sorting",
+        "@price"
+      ],
+      "prices": [
+        "$9.00",
+        "$9.00",
+        "$9.00",
+        "$29.00",
+        "$29.00",
+        "$29.00",
+        "$35.00"
+      ],
+      "fixedPosition": {
+        "index": 6,
+        "name": "Pack Mug + Framed poster"
+      }
+    },
+    {
+      "option": "Price, high to low",
+      "qaseId": 45,
+      "tags": [
+        "@purchase-ac4",
+        "@sorting",
+        "@price"
+      ],
+      "prices": [
+        "$35.00",
+        "$29.00",
+        "$29.00",
+        "$29.00",
+        "$9.00",
+        "$9.00",
+        "$9.00"
+      ],
+      "fixedPosition": {
+        "index": 0,
+        "name": "Pack Mug + Framed poster"
+      }
+    }
+  ]
+}

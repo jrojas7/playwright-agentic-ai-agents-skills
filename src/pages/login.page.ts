@@ -50,6 +50,12 @@ export class LoginPage {
     await expect(this.heading).toBeVisible();
   }
 
+  /** The visitor was sent here from a page that needs a session. */
+  async expectRedirectedFrom(controller: string) {
+    await this.expectOpened();
+    await expect(this.page).toHaveURL(new RegExp(`[?&]back=${controller}`));
+  }
+
   /** The login page was left: the URL is the store's and no longer the login page's. */
   async expectLeft() {
     await expect(this.page).toHaveURL(/\/index\.php/);

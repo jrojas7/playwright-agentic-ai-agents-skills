@@ -3,7 +3,7 @@ import type { UserData } from '../types/user-data';
 
 export type CustomerField = 'firstName' | 'lastName' | 'email' | 'password' | 'terms';
 
-/** The customer fields of the registration form. */
+/** The customer fields of the registration form and of the guest checkout. */
 export class CustomerFormComponent {
   readonly firstName: Locator;
   readonly lastName: Locator;
@@ -53,6 +53,14 @@ export class CustomerFormComponent {
 
   async save() {
     await this.saveButton.click();
+  }
+
+  /** The form shows the user's title, names and email. */
+  async expectFilled({ socialTitle, firstName, lastName, email }: UserData) {
+    if (socialTitle) await expect(this.socialTitle(socialTitle)).toBeChecked();
+    await expect(this.firstName).toHaveValue(firstName ?? '');
+    await expect(this.lastName).toHaveValue(lastName ?? '');
+    await expect(this.email).toHaveValue(email ?? '');
   }
 
   /** The browser blocked the submit and shows its own message on the field. */

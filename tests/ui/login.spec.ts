@@ -3,7 +3,8 @@ import { nativeMessage } from '../../src/data/native-messages.data';
 import { expect, test } from '../../src/fixtures/test-fixtures';
 import { qaseCase } from '../../src/helpers/qase';
 
-const { validLogin, authenticationFailed, rejected, blockedByBrowser } = loginData;
+const { validLogin, authenticationFailed, rejected, blockedByBrowser, emptyCredentials, accountWithoutSession, signOut } =
+  loginData;
 
 test.describe('Login', { tag: '@scrum-6' }, () => {
   test(
@@ -65,4 +66,46 @@ test.describe('Login', { tag: '@scrum-6' }, () => {
       });
     }
   });
+});
+
+test.describe('Login and session', { tag: '@scrum-7' }, () => {
+  test(
+    `blocks the submit when ${emptyCredentials.name}`,
+    { tag: [...emptyCredentials.tags], annotation: qaseCase(emptyCredentials.qaseId) },
+    async ({ loginPage, browserName }) => {
+      await loginPage.login(credentialsFor(emptyCredentials.overrides));
+
+      await loginPage.expectNoError();
+      await expect(loginPage.field(emptyCredentials.invalidField)).toBeFocused();
+      await loginPage.expectNativeMessage(emptyCredentials.invalidField, nativeMessage(emptyCredentials, browserName));
+      await loginPage.expectOpened();
+    },
+  );
+
+  test(
+    'sends a visitor without a session from "My account" to the login page',
+    { tag: [...accountWithoutSession.tags], annotation: qaseCase(accountWithoutSession.qaseId) },
+    async ({ myAccountPage }) => {
+      const loginPage = await myAccountPage.gotoWithoutSession();
+
+      await loginPage.expectRedirectedFrom('my-account');
+      await loginPage.expectNoError();
+    },
+  );
+
+  test(
+    'signs out and shows "Sign in" again',
+    { tag: [...signOut.tags], annotation: qaseCase(signOut.qaseId) },
+    async ({ loginPage, header, isMobile }) => {
+      test.skip(isMobile, 'The mobile header has no "Sign out" link (see README "Known notes")');
+      const account = loginAccount();
+      await loginPage.login(account);
+      await header.expectLoggedIn(account.displayName);
+
+      await header.signOut();
+
+      await header.expectLoggedOut();
+      await expect(header.signOutLink).toBeHidden();
+    },
+  );
 });

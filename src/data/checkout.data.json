@@ -1,0 +1,319 @@
+{
+  "$comment": "SCRUM-7 guest checkout data. In overrides, a missing key keeps the valid value and null leaves the field empty or unselected (in an address, a missing first or last name keeps the prefilled one). message is Chromium's text for native messages; other browsers take theirs from native-messages.data.json by reason.",
+  "guest": {
+    "socialTitle": "Mrs.",
+    "firstName": "Ana",
+    "lastName": "Pérez",
+    "password": null,
+    "birthdate": null,
+    "partnerOffers": false,
+    "newsletter": false,
+    "acceptTerms": true
+  },
+  "address": {
+    "address": "123 Test Street",
+    "city": "Miami",
+    "state": "Florida",
+    "zip": "33101"
+  },
+  "country": "United States",
+  "shippingOption": [
+    "My carrier",
+    "Delivery next day!",
+    "$7.00"
+  ],
+  "orderSummary": [
+    "2 items",
+    "Subtotal $30.80",
+    "Shipping $7.00",
+    "Total (tax excl.) $37.80",
+    "Total (tax incl.) $40.07",
+    "Taxes: $2.27"
+  ],
+  "paymentOptions": [
+    "Pay by bank wire",
+    "Pay by Check"
+  ],
+  "payment": "Pay by Check",
+  "confirmation": [
+    "Total (tax incl.) $40.07",
+    "Payment method: Payments by check"
+  ],
+  "personalInformationBlocked": [
+    {
+      "name": "First name is empty",
+      "qaseId": 53,
+      "overrides": {
+        "firstName": null
+      },
+      "invalidField": "firstName",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@name"
+      ]
+    },
+    {
+      "name": "Last name is empty",
+      "qaseId": 54,
+      "overrides": {
+        "lastName": null
+      },
+      "invalidField": "lastName",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@name"
+      ]
+    },
+    {
+      "name": "Email is empty",
+      "qaseId": 55,
+      "overrides": {
+        "email": null
+      },
+      "invalidField": "email",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@email"
+      ]
+    },
+    {
+      "name": "the terms and privacy checkbox is not checked",
+      "qaseId": 56,
+      "overrides": {
+        "acceptTerms": false
+      },
+      "invalidField": "terms",
+      "reason": "requiredCheckbox",
+      "message": "Please check this box if you want to proceed.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@terms"
+      ]
+    }
+  ],
+  "addressBlocked": [
+    {
+      "name": "the zip code has 4 characters (one below the 5-character minimum)",
+      "qaseId": 58,
+      "overrides": {
+        "zip": "3310"
+      },
+      "invalidField": "zip",
+      "reason": "tooShort",
+      "message": "Please lengthen this text to 5 characters or more (you are currently using 4 characters).",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@postcode"
+      ]
+    },
+    {
+      "name": "Address is empty",
+      "qaseId": 62,
+      "overrides": {
+        "address": null
+      },
+      "invalidField": "address",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@address"
+      ]
+    },
+    {
+      "name": "State is not chosen",
+      "qaseId": 63,
+      "overrides": {
+        "state": null
+      },
+      "invalidField": "state",
+      "reason": "requiredSelection",
+      "message": "Please select an item in the list.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@address"
+      ]
+    },
+    {
+      "name": "First name is empty",
+      "qaseId": 64,
+      "overrides": {
+        "firstName": null
+      },
+      "invalidField": "firstName",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@name"
+      ]
+    },
+    {
+      "name": "Last name is empty",
+      "qaseId": 65,
+      "overrides": {
+        "lastName": null
+      },
+      "invalidField": "lastName",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@name"
+      ]
+    },
+    {
+      "name": "City is empty",
+      "qaseId": 66,
+      "overrides": {
+        "city": null
+      },
+      "invalidField": "city",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@address"
+      ]
+    },
+    {
+      "name": "the zip code is empty",
+      "qaseId": 67,
+      "overrides": {
+        "zip": null
+      },
+      "invalidField": "zip",
+      "reason": "requiredField",
+      "message": "Please fill out this field.",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@postcode"
+      ]
+    }
+  ],
+  "addressRejected": [
+    {
+      "name": "a 6-digit zip code (one above the 5-digit format)",
+      "qaseId": 59,
+      "overrides": {
+        "zip": "331011"
+      },
+      "message": "Invalid postcode - should look like \"NNNNN\"",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@postcode"
+      ]
+    },
+    {
+      "name": "a zip code with letters",
+      "qaseId": 60,
+      "overrides": {
+        "zip": "ABCDE"
+      },
+      "message": "Invalid postcode - should look like \"NNNNN\"",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@postcode"
+      ]
+    },
+    {
+      "name": "a first name with a digit",
+      "qaseId": 61,
+      "overrides": {
+        "firstName": "Ana1"
+      },
+      "message": "Invalid name",
+      "tags": [
+        "@purchase-ac7",
+        "@validation",
+        "@negative",
+        "@name"
+      ]
+    }
+  ],
+  "cases": {
+    "validAddress": {
+      "qaseId": 57,
+      "tags": [
+        "@purchase-ac7",
+        "@purchase-ac8",
+        "@address"
+      ]
+    },
+    "paymentSummary": {
+      "qaseId": 68,
+      "tags": [
+        "@purchase-ac8",
+        "@price"
+      ]
+    },
+    "placeOrderEnabled": {
+      "qaseId": 69,
+      "tags": [
+        "@purchase-ac8",
+        "@terms"
+      ]
+    },
+    "termsOnly": {
+      "qaseId": 70,
+      "tags": [
+        "@purchase-ac8",
+        "@negative",
+        "@terms"
+      ]
+    },
+    "purchase": {
+      "qaseId": 71,
+      "tags": [
+        "@smoke",
+        "@purchase-ac9"
+      ]
+    },
+    "leaveCheckout": {
+      "qaseId": 72,
+      "tags": [
+        "@purchase-ac10",
+        "@navigation"
+      ]
+    },
+    "editPersonalInformation": {
+      "qaseId": 73,
+      "tags": [
+        "@purchase-ac10",
+        "@navigation"
+      ]
+    }
+  }
+}
