@@ -428,5 +428,11 @@
       ],
       "draft": "qa-runs/SCRUM-7/bugs/guest-cart-extra-products.md"
     }
-  ]
+  ],
+  "report": {
+    "pageId": "1212417",
+    "url": "https://test-lab-jc.atlassian.net/wiki/spaces/QA/pages/1212417",
+    "version": 1,
+    "date": "2026-12-31"
+  }
 }
