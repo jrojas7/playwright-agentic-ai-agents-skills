@@ -1,11 +1,59 @@
-# AI agents + skills QA project
+# Agentic QA pipeline: from a Slack message to a QA report
 
-Playwright + TypeScript framework driven by Claude Code agents. Rules for writing tests are in `CLAUDE.md`.
+Post a Jira story key in Slack, and AI agents in [Claude Code](https://claude.com/claude-code) test the story: they read it, write the
+test plan, create the cases in Qase, run the manual ones, log bugs in Jira, write the Playwright tests, check CI and publish a
+report in Confluence. The process stops for a person's yes at the steps that matter.
+
+This is a personal project, tested on a [public practice store](https://teststore.automationtesting.co.uk).
+
+<img src="docs/agentic-qa-pipeline.png" alt="Diagram of a 10-step QA pipeline, from a Slack message to a Confluence report, showing the five steps where a person must approve" width="600">
+
+## Where to start reading
+
+| File | What you will find |
+|---|---|
+| [`.claude/skills/qa-story/SKILL.md`](.claude/skills/qa-story/SKILL.md) | The whole process, step by step, with every stop for approval |
+| [`.claude/agents/`](.claude/agents) | The instructions of each agent |
+| [`CLAUDE.md`](CLAUDE.md) | The rules the tests must follow |
+| [`specs/scrum-7-purchase.plan.md`](specs/scrum-7-purchase.plan.md) | A test plan written by the planner agent |
+| [`guest-cart-extra-products.md`](qa-runs/SCRUM-7/bugs/guest-cart-extra-products.md) | A bug report produced by the process |
+| [`tests/ui/checkout.spec.ts`](tests/ui/checkout.spec.ts) | The automated tests that came out of it |
+
+**What is proven and what is not:** the full flow, from Slack to Confluence, has run once on a new story (SCRUM-7). The healer
+agent has repaired only one test, which was broken on purpose. The links to Jira, Qase and Confluence need an account in this
+project's workspaces, so they may not open for you.
+
+## Use it in your own project
+
+**To run only the tests** you need Node.js 20.19+: follow [Setup](#setup). The login tests need a throwaway account that you create in the
+store. Without Jira, Qase, Slack or Confluence the tests still run. Each full run places one
+unpaid order in the public store, so please do not run it in loops.
+
+**To run the whole process** you also need:
+
+- Claude Code, with the Atlassian and Slack connectors turned on.
+- A Jira project with user stories that have acceptance criteria, and a Confluence space for the reports.
+- A Qase project and an API token (the Free plan is enough). See [Qase MCP server](#qase-mcp-server).
+- A Slack channel, only if you want to start the process from Slack. Without it, type `/qa-story <JIRA-KEY>` in Claude Code.
+- A GitHub repository with the variable and secrets listed in [CI](#ci).
+
+Then replace this project's values with yours:
+
+| Value | Where |
+|---|---|
+| Jira site and project key, Qase project, Confluence space and parent page | "Settings" in `.claude/skills/qa-story/SKILL.md`; the same values also appear in its steps, so search the file |
+| Slack channel ID, allowed Slack user IDs, Jira project key | "Settings" in `.claude/skills/qa-slack-trigger/SKILL.md`, and its step 1 |
+| Qase project code (`TSTORE`) | `playwright.config.ts` and `.github/workflows/playwright.yml` |
+| Slack user to mention in alerts | `MENTION` in `.github/workflows/slack-alert.yml` |
+| MCP server commands | `.mcp.json` starts them with `cmd /c`, which is for Windows. On macOS or Linux use `npx` as the `command` and remove `cmd` and `/c` |
+
+The page objects, data, plans and `qa-runs/` belong to the practice store. Keep them as examples or delete them.
 
 ## Setup
 
 1. `npm install`
-2. Copy `.env.example` to `.env` and fill in the values. `.env` is git-ignored; never commit it.
+2. `npx playwright install` (downloads the browsers)
+3. Copy `.env.example` to `.env` and fill in the values; `BASE_URL` is `https://teststore.automationtesting.co.uk`. `.env` is git-ignored; never commit it.
 
 ## Commands
 
@@ -118,7 +166,7 @@ The `qa-story` skill (`.claude/skills/qa-story/SKILL.md`) runs the QA process fo
 
 `/qa-story <BUG-KEY>` re-tests a fixed bug: it runs the bug's case again and, after the user confirms, closes the bug in Jira.
 
-Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read), `state.json` (Qase suite, case IDs, manual runs and bugs, so a re-run does not create duplicates) `report.html` (the Confluence page as published) and `bugs/` (bug drafts). Screenshots and videos of manual runs stay in `evidence/`, which is git-ignored; the copies to share are in Qase.
+Run files are kept in `qa-runs/<KEY>/`: `story.md` (the story as read), `state.json` (Qase suite, case IDs, manual runs and bugs, so a re-run does not create duplicates), `report.html` (the Confluence page as published) and `bugs/` (bug drafts). Screenshots and videos of manual runs stay in `evidence/`, which is git-ignored; the copies to share are in Qase.
 
 ### Start from Slack (`/qa-slack-trigger`)
 
@@ -153,3 +201,8 @@ Runs locally with `npx` (needs Node.js 20+), so it works on every Qase plan, inc
 4. EU workspace (`app-eu.qase.io`): add `"QASE_API_DOMAIN": "api-eu.qase.io"` to the `qase` server's `env` in `.mcp.json`.
 
 Free plan note: Qase keeps test history for 30 days, so execution evidence older than that is removed.
+
+## License
+
+[MIT](LICENSE). The planner, generator and healer agents (`.claude/agents/playwright-test-*.md`) come from
+[Playwright](https://github.com/microsoft/playwright), which has the Apache 2.0 license.
