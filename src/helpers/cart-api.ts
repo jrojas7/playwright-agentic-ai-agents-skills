@@ -10,6 +10,11 @@ const cartLineSchema = z.object({ name: z.string(), remove_from_cart_url: z.stri
 const cartPageSchema = z.object({ cart: z.object({ products: z.array(cartLineSchema) }) });
 type CartLine = z.infer<typeof cartLineSchema>;
 
+/** The names in the cart, for an error message. */
+function lineNames(lines: CartLine[]): string {
+  return lines.length > 0 ? lines.map((line) => line.name).join(', ') : 'empty cart';
+}
+
 /**
  * Prepares a guest cart through the store's own cart requests, which is much faster than page by page. It shares
  * its cookies with the page of the same test. Use it for preconditions only: tests of the cart itself use the UI.
@@ -40,18 +45,21 @@ export class CartApi {
   /**
    * Leaves the guest with an empty cart that stays clean. The store fills a new guest's cart with products nobody
    * chose, or loses it after the first add (SCRUM-11), so a cart counts as clean only after its lines were listed
-   * and deleted. Returns the names of the products nobody added.
+   * and deleted. Returns the names of the products nobody added. When it gives up, the error says what each attempt saw.
    */
   async clean(product: Product): Promise<string[]> {
+    const seen: string[] = [];
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       await this.add(product);
       const lines = await this.lines();
       for (const line of lines) await this.request.get(line.remove_from_cart_url);
-      if (lines.length > 0 && (await this.lines()).length === 0) {
+      const left = await this.lines();
+      if (lines.length > 0 && left.length === 0) {
         return lines.map((line) => line.name).filter((name) => name !== product.name);
       }
+      seen.push(`${attempt}. after adding "${product.name}": ${lineNames(lines)}; after deleting: ${lineNames(left)}`);
     }
-    throw new Error(`The guest cart could not be emptied after ${MAX_ATTEMPTS} attempts`);
+    throw new Error(`The guest cart could not be emptied after ${MAX_ATTEMPTS} attempts:\n${seen.join('\n')}`);
   }
 
   async expectEmpty() {
