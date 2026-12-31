@@ -1,0 +1,52 @@
+<div data-type="panel-warning"><p><strong>Passed with one open defect.</strong> A guest can sort the catalog, fill the cart, complete the purchase and edit the checkout, with the exact messages and amounts of the story. But in a new guest session, the first "Add to cart" also adds products the customer did not choose (AC5): <a href="https://test-lab-jc.atlassian.net/browse/SCRUM-11">SCRUM-11</a>, priority High. Until it is fixed, the story's Definition of Done is not fully met.</p></div>
+<p>Automated results from <a href="https://github.com/jrojas7/playwright-agentic-ai-agents-skills/actions/runs/52912623445">the CI run on main</a> of <time datetime="2026-12-31">December 31, 2026</time>; manual result of <time datetime="2026-12-30">December 30, 2026</time>. Application: PrestaShop demo store, a public practice site.</p>
+<h2>Coverage by acceptance criterion</h2>
+<table><thead><tr><th>Criterion</th><th>Qase cases</th><th>Result</th></tr></thead><tbody>
+<tr><td>AC1 - Successful login</td><td>TSTORE-27 (shared with SCRUM-6)</td><td><span data-type="status" data-color="green">Passed</span> on desktop; not checked on mobile</td></tr>
+<tr><td>AC2 - Failed login</td><td>TSTORE-28, 29, 30 (shared with SCRUM-6), 39</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC3 - My account without a session</td><td>TSTORE-40</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC4 - Sort the Art category</td><td>TSTORE-42 to 45</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC5 - Add and remove products</td><td>TSTORE-46 to 49, 52</td><td><span data-type="status" data-color="red">Not met</span> in a new guest session (TSTORE-52, SCRUM-11). The other four cases pass after the cart is emptied first</td></tr>
+<tr><td>AC6 - Cart contents and totals</td><td>TSTORE-50, 51</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC7 - Guest and address validation</td><td>TSTORE-53 to 67</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC8 - Order summary at Payment</td><td>TSTORE-57, 68 to 70</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC9 - Complete purchase</td><td>TSTORE-71</td><td><span data-type="status" data-color="green">Passed</span> on desktop Chromium only, because each purchase creates a real order</td></tr>
+<tr><td>AC10 - Leave and edit the checkout</td><td>TSTORE-72, 73</td><td><span data-type="status" data-color="green">Passed</span></td></tr>
+<tr><td>AC11 - Log out</td><td>TSTORE-41</td><td><span data-type="status" data-color="green">Passed</span> on desktop; not checked on mobile</td></tr>
+</tbody></table>
+<h2>Automated results by browser</h2>
+<table><thead><tr><th>Browser</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead><tbody>
+<tr><td>Chromium</td><td>38</td><td>0</td><td>0</td></tr>
+<tr><td>Firefox</td><td>37</td><td>0</td><td>1</td></tr>
+<tr><td>WebKit (Safari)</td><td>37</td><td>0</td><td>1</td></tr>
+<tr><td>Mobile Chrome</td><td>35</td><td>0</td><td>3</td></tr>
+<tr><td>Mobile Safari</td><td>35</td><td>0</td><td>3</td></tr>
+<tr><td><strong>Total (190)</strong></td><td><strong>182</strong></td><td><strong>0</strong></td><td><strong>8</strong></td></tr>
+</tbody></table>
+<p>Skipped: the complete purchase on four browsers, and login and log out on the two mobile browsers. No test needed a retry. These tests empty the cart before they start, so CI is green although SCRUM-11 is open; the manual case below shows the defect.</p>
+<h2>Manual results</h2>
+<table><thead><tr><th>Case</th><th>Result</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>TSTORE-52 - A new guest cart contains only the product the customer added</td><td><span data-type="status" data-color="red">Failed</span></td><td><a href="https://app.qase.io/run/TSTORE/dashboard/24">Qase run 24</a>: screenshots and video</td></tr>
+</tbody></table>
+<h2>Defects</h2>
+<table><thead><tr><th>Bug</th><th>What happens</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+<tr><td><a href="https://test-lab-jc.atlassian.net/browse/SCRUM-11">SCRUM-11</a></td><td>One click on "Add to cart" for the mug gave 3 items and a subtotal of $50.14 instead of 1 item and $11.90. Seen in 13 of 13 new guest sessions checked on December 30, in Chromium and Firefox.</td><td>High</td><td>To Do</td></tr>
+</tbody></table>
+<p>Also seen during automation: in some new guest sessions the store said the mug was added, but the cart was then empty. The cause is not known, and it may or may not be the same defect.</p>
+<h2>Open question for the story owner</h2>
+<ul><li><p>The mobile header shows only an account icon, with no "Sign out" link and no user name. Is this a defect? Until this is decided, TSTORE-27 and TSTORE-41 are skipped on both mobile browsers.</p></li></ul>
+<h2>Not covered</h2>
+<ul>
+<li><p>Purchase as a logged-in customer: the user story mentions it, but the criteria describe only a guest.</p></li>
+<li><p>SCRUM-11 on Safari and mobile, for logged-in customers, and whether the extra products reach a completed order.</p></li>
+<li><p>Sort options that are not in the story, and payment by bank wire beyond checking that the option is shown.</p></li>
+<li><p>The Definition of Done asks that each test is seen failing at least once. There is no record of this for every test.</p></li>
+</ul>
+<h2>Links</h2>
+<ul>
+<li><p>Story: <a href="https://test-lab-jc.atlassian.net/browse/SCRUM-7">SCRUM-7 in Jira</a></p></li>
+<li><p>Results: <a href="https://app.qase.io/run/TSTORE/dashboard/27">Qase run 27</a> (Qase keeps runs for 30 days)</p></li>
+<li><p>Test plan: <a href="https://github.com/jrojas7/playwright-agentic-ai-agents-skills/blob/main/specs/scrum-7-purchase.plan.md">scrum-7-purchase.plan.md</a></p></li>
+<li><p>Automated tests: <a href="https://github.com/jrojas7/playwright-agentic-ai-agents-skills/tree/main/tests/ui">catalog, cart, checkout and login specs</a>, added in <a href="https://github.com/jrojas7/playwright-agentic-ai-agents-skills/pull/8">pull request 8</a></p></li>
+</ul>
+<p><em>Prepared by the QA pipeline (Claude Code) and reviewed by a person before publishing.</em></p>

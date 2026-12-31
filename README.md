@@ -67,7 +67,7 @@ Safari: after login the mobile header shows only an account icon, with no "Sign 
 Whether that is a defect is an open question for the story owner.
 
 The browsers' own validation texts (`native-messages.data.json`) are confirmed on all five projects by CI run
-"CI main #1", except the two that SCRUM-7 added (list selection and too-short value), not yet confirmed on WebKit. On the Windows machine where these tests were written, Playwright's WebKit does not start (missing
+"CI main #1"; the two that SCRUM-7 added (list selection and too-short value), by "CI main #23". On the Windows machine where these tests were written, Playwright's WebKit does not start (missing
 `harfbuzz-icu.dll`), so WebKit and Mobile Safari only run in CI (Linux).
 
 ## Environment variables
