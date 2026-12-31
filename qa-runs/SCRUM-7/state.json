@@ -1,0 +1,432 @@
+{
+  "story": "SCRUM-7",
+  "jiraUrl": "https://test-lab-jc.atlassian.net/browse/SCRUM-7",
+  "qaseProject": "TSTORE",
+  "plan": "specs/scrum-7-purchase.plan.md",
+  "suites": [
+    {
+      "id": 2,
+      "title": "Login"
+    },
+    {
+      "id": 3,
+      "title": "Catalog"
+    },
+    {
+      "id": 4,
+      "title": "Cart"
+    },
+    {
+      "id": 5,
+      "title": "Checkout"
+    }
+  ],
+  "jiraLinked": true,
+  "jiraLinkError": null,
+  "cases": [
+    {
+      "qaseId": 39,
+      "title": "Both login fields empty are blocked by the required message on Email",
+      "suite": "Login",
+      "ac": [
+        "AC2.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 40,
+      "title": "My account without a session redirects to the login page",
+      "suite": "Login",
+      "ac": [
+        "AC3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 41,
+      "title": "Sign out returns the header to Sign in",
+      "suite": "Login",
+      "ac": [
+        "AC11"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/login.spec.ts"
+    },
+    {
+      "qaseId": 42,
+      "title": "Sort Art by Name, A to Z lists the 7 full names in order",
+      "suite": "Catalog",
+      "ac": [
+        "AC4.1"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/catalog.spec.ts"
+    },
+    {
+      "qaseId": 43,
+      "title": "Sort Art by Name, Z to A lists the 7 full names in reverse order",
+      "suite": "Catalog",
+      "ac": [
+        "AC4.2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/catalog.spec.ts"
+    },
+    {
+      "qaseId": 44,
+      "title": "Sort Art by Price, low to high never goes down in price",
+      "suite": "Catalog",
+      "ac": [
+        "AC4.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/catalog.spec.ts"
+    },
+    {
+      "qaseId": 45,
+      "title": "Sort Art by Price, high to low never goes up in price",
+      "suite": "Catalog",
+      "ac": [
+        "AC4.4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/catalog.spec.ts"
+    },
+    {
+      "qaseId": 46,
+      "title": "Adding the mug confirms one item in the cart",
+      "suite": "Cart",
+      "ac": [
+        "AC5.1"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/cart.spec.ts"
+    },
+    {
+      "qaseId": 47,
+      "title": "Adding the cushion after the mug shows two items",
+      "suite": "Cart",
+      "ac": [
+        "AC5.2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/cart.spec.ts"
+    },
+    {
+      "qaseId": 48,
+      "title": "Deleting one of two products leaves one item",
+      "suite": "Cart",
+      "ac": [
+        "AC5.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/cart.spec.ts"
+    },
+    {
+      "qaseId": 49,
+      "title": "Deleting the last product empties the cart and disables checkout",
+      "suite": "Cart",
+      "ac": [
+        "AC5.4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/cart.spec.ts"
+    },
+    {
+      "qaseId": 50,
+      "title": "Cart page shows both products and the totals",
+      "suite": "Cart",
+      "ac": [
+        "AC6"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/cart.spec.ts"
+    },
+    {
+      "qaseId": 51,
+      "title": "Continue shopping leaves the cart and keeps its products",
+      "suite": "Cart",
+      "ac": [
+        "AC6"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/cart.spec.ts"
+    },
+    {
+      "qaseId": 52,
+      "title": "A new guest cart contains only the product the customer added",
+      "suite": "Cart",
+      "ac": [
+        "AC5.1"
+      ],
+      "automation": "manual",
+      "planFile": "tests/ui/cart.spec.ts"
+    },
+    {
+      "qaseId": 53,
+      "title": "Guest personal information requires First name",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.6"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 54,
+      "title": "Guest personal information requires Last name",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.6"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 55,
+      "title": "Guest personal information requires Email",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.6"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 56,
+      "title": "Guest personal information requires the terms and privacy checkbox",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.6"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 57,
+      "title": "A valid address with a 5-character Zip/Postal Code (at the minimum) opens Shipping Method",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.5",
+        "AC8"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 58,
+      "title": "A 4-character Zip/Postal Code (one below the minimum) is blocked by the browser",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.5"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 59,
+      "title": "A 6-digit Zip/Postal Code (one above NNNNN) is rejected by the server",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.1",
+        "AC7.5"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 60,
+      "title": "A letters-only Zip/Postal Code is rejected",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.1"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 61,
+      "title": "A First name with a digit is rejected",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 62,
+      "title": "An empty Address is blocked as a required field",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.3"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 63,
+      "title": "A State that was not chosen is blocked",
+      "suite": "Checkout",
+      "ac": [
+        "AC7.4"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 64,
+      "title": "An empty First name on Addresses is blocked as a required field",
+      "suite": "Checkout",
+      "ac": [
+        "AC7"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 65,
+      "title": "An empty Last name on Addresses is blocked as a required field",
+      "suite": "Checkout",
+      "ac": [
+        "AC7"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 66,
+      "title": "An empty City is blocked as a required field",
+      "suite": "Checkout",
+      "ac": [
+        "AC7"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 67,
+      "title": "An empty Zip/Postal Code is blocked as a required field",
+      "suite": "Checkout",
+      "ac": [
+        "AC7"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 68,
+      "title": "Payment step shows the order summary and both payment options",
+      "suite": "Checkout",
+      "ac": [
+        "AC8",
+        "AC8.1"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 69,
+      "title": "Place order is enabled only after a payment option and the terms are selected",
+      "suite": "Checkout",
+      "ac": [
+        "AC8.2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 70,
+      "title": "Accepting the terms without a payment option keeps Place order disabled",
+      "suite": "Checkout",
+      "ac": [
+        "AC8.2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 71,
+      "title": "A guest completes the purchase and pays by check",
+      "suite": "Checkout",
+      "ac": [
+        "AC9"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 72,
+      "title": "Leaving the checkout through the logo keeps the cart",
+      "suite": "Checkout",
+      "ac": [
+        "AC10.1"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    },
+    {
+      "qaseId": 73,
+      "title": "Edit on Personal Information reopens the step with the data filled in",
+      "suite": "Checkout",
+      "ac": [
+        "AC10.2"
+      ],
+      "automation": "to-be-automated",
+      "planFile": "tests/ui/checkout.spec.ts"
+    }
+  ],
+  "sharedCases": [
+    {
+      "qaseId": 27,
+      "ac": [
+        "AC1"
+      ],
+      "ownerStory": "SCRUM-6"
+    },
+    {
+      "qaseId": 28,
+      "ac": [
+        "AC2.1"
+      ],
+      "ownerStory": "SCRUM-6"
+    },
+    {
+      "qaseId": 29,
+      "ac": [
+        "AC2.2"
+      ],
+      "ownerStory": "SCRUM-6"
+    },
+    {
+      "qaseId": 30,
+      "ac": [
+        "AC2.4"
+      ],
+      "ownerStory": "SCRUM-6"
+    }
+  ],
+  "manualRuns": [
+    {
+      "qaseRun": 24,
+      "title": "Manual SCRUM-7 2026-12-30",
+      "passed": [],
+      "failed": [
+        52
+      ]
+    }
+  ],
+  "bugs": [
+    {
+      "key": "SCRUM-11",
+      "url": "https://test-lab-jc.atlassian.net/browse/SCRUM-11",
+      "summary": "Cart: a new guest's first \"Add to cart\" also adds products the customer did not choose",
+      "qaseCase": [
+        52
+      ],
+      "draft": "qa-runs/SCRUM-7/bugs/guest-cart-extra-products.md"
+    }
+  ]
+}

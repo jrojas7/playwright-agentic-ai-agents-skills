@@ -20,7 +20,7 @@ Playwright + TypeScript framework driven by Claude Code agents. Rules for writin
 ## Structure
 
 Rules are in `CLAUDE.md`. In short: specs in `tests/ui/` (one per feature), page objects and components in
-`src/pages/`, fixtures in `src/fixtures/test-fixtures.ts`, JSON test data with zod schemas in `src/data/`, runtime
+`src/pages/`, fixtures in `src/fixtures/` (specs import `test-fixtures.ts`), JSON test data with zod schemas in `src/data/`, runtime
 builders in `src/factories/`, environment access in `src/config/`. `tests/seed.spec.ts` only opens the store for the
 planner and generator agents.
 
@@ -33,12 +33,16 @@ generated tests into this structure. Each automated test carries its Qase case i
 | Feature | Spec | Story | Page objects | Data |
 |---|---|---|---|---|
 | Registration | `tests/ui/registration.spec.ts` (24 tests, `TSTORE-1` to `TSTORE-24`) | SCRUM-1 (`@scrum-1`, `@ac1`-`@ac6`) | `registration.page.ts`, `customer-form.component.ts`, `header.component.ts`, `home.page.ts`, `login.page.ts` | `registration.data.json`, `native-messages.data.json` |
-
-| Login | `tests/ui/login.spec.ts` (12 tests, `TSTORE-27` to `TSTORE-38`) | SCRUM-6 (`@scrum-6`, `@login-ac1`-`@login-ac4`) | `login.page.ts`, `header.component.ts`, `home.page.ts` | `login.data.json`, `native-messages.data.json`; account from `LOGIN_*` |
+| Login | `tests/ui/login.spec.ts` (15 tests, `TSTORE-27` to `TSTORE-41`) | SCRUM-6 (`@scrum-6`, `@login-ac1`-`@login-ac4`); SCRUM-7 (`@scrum-7`, `@purchase-ac1`-`@purchase-ac3`, `@purchase-ac11`): 3 own tests and 4 shared with SCRUM-6 | `login.page.ts`, `my-account.page.ts`, `header.component.ts`, `home.page.ts` | `login.data.json`, `native-messages.data.json`; account from `LOGIN_*` |
+| Catalog | `tests/ui/catalog.spec.ts` (4 tests, `TSTORE-42` to `TSTORE-45`) | SCRUM-7 (`@purchase-ac4`) | `category.page.ts` | `catalog.data.json` |
+| Cart | `tests/ui/cart.spec.ts` (6 tests, `TSTORE-46` to `TSTORE-51`) | SCRUM-7 (`@purchase-ac5`, `@purchase-ac6`) | `product.page.ts`, `cart.page.ts`, `header.component.ts` | `cart.data.json` |
+| Checkout (guest) | `tests/ui/checkout.spec.ts` (21 tests, `TSTORE-53` to `TSTORE-73`) | SCRUM-7 (`@purchase-ac7`-`@purchase-ac10`) | `checkout.page.ts`, `customer-form.component.ts`, `order-confirmation.page.ts` | `checkout.data.json`, `native-messages.data.json` |
 
 `TSTORE-25` (script in First name) and `TSTORE-26` (layout and usability) are manual cases. Last manual run
 (Qase run 7, 2026-12-19): `TSTORE-25` passed; `TSTORE-26` failed on its last step: after an error in another field, Birthdate comes back
 as `1990-05-31` instead of `05/31/1990` ([SCRUM-9](https://test-lab-jc.atlassian.net/browse/SCRUM-9)).
+`TSTORE-52` (a new guest's cart has only what the customer added) is manual too: it failed on 2026-12-30 (Qase run 24,
+[SCRUM-11](https://test-lab-jc.atlassian.net/browse/SCRUM-11)).
 
 ## Known notes
 
@@ -51,12 +55,19 @@ turns red ("expected to fail, but passed") when it is fixed: then remove the mar
 | `TSTORE-5` | SCRUM-1 AC2 | [SCRUM-8](https://test-lab-jc.atlassian.net/browse/SCRUM-8) | `requires a Social title` | Creates the account when no Social title is selected; the story says it is required. |
 | `TSTORE-32`, `TSTORE-36` | SCRUM-6 AC4 | [SCRUM-10](https://test-lab-jc.atlassian.net/browse/SCRUM-10) | `blocks the submit when the password has 5 characters` / `73 characters` | The login password field only requires 5 characters (`pattern=".{5,}"`) and has no maximum, so 5- and 73-character passwords are sent and the store answers "Authentication failed."; the story says 6 to 72 characters are enforced with "Please match the requested format." |
 
-The successful login test (`TSTORE-27`) is skipped on Mobile Chrome and Mobile Safari: after login the mobile header
-shows only an account icon, with no "Sign out" link and no name text, while the story describes the desktop header.
+**Every run of the purchase test (`TSTORE-71`) creates a real, unpaid order in the public store.** It runs on desktop
+Chromium only and is part of `npm run test:smoke`; do not run it in loops.
+
+A new guest's cart gets products nobody chose, or loses the first product (SCRUM-11). The `cleanCart` fixture
+(`src/fixtures/cart-api-fixtures.ts`) empties the cart through the store's own requests before each cart and checkout test, so
+this defect does not make them fail; the products it removed are listed in the test's `SCRUM-11` annotation.
+
+The successful login test (`TSTORE-27`) and the sign-out test (`TSTORE-41`) are skipped on Mobile Chrome and Mobile
+Safari: after login the mobile header shows only an account icon, with no "Sign out" link and no name text, while the story describes the desktop header.
 Whether that is a defect is an open question for the story owner.
 
 The browsers' own validation texts (`native-messages.data.json`) are confirmed on all five projects by CI run
-"CI main #1". On the Windows machine where these tests were written, Playwright's WebKit does not start (missing
+"CI main #1", except the two that SCRUM-7 added (list selection and too-short value), not yet confirmed on WebKit. On the Windows machine where these tests were written, Playwright's WebKit does not start (missing
 `harfbuzz-icu.dll`), so WebKit and Mobile Safari only run in CI (Linux).
 
 ## Environment variables
@@ -73,10 +84,12 @@ The browsers' own validation texts (`native-messages.data.json`) are confirmed o
 
 `.github/workflows/playwright.yml` runs on every push and pull request to `main`/`master`, on demand, and from Monday
 to Friday at 12:17 UTC (08:17 in UTC-4), because the store can change when our code does not: lint, type-check, then
-all tests on the five projects. It needs, in the repository's Settings -> Secrets and variables -> Actions: the
+all tests on the five projects, one parallel job per project. The last job, `test`, passes only when all the others
+passed; the branch rule `Protect main` requires a check with that name, so do not rename it. All jobs send their results
+to one Qase run; after "Re-run failed jobs", each repeated job creates its own run. The workflow needs, in the repository's Settings -> Secrets and variables -> Actions: the
 variable `BASE_URL`, the secrets `LOGIN_EMAIL`, `LOGIN_PASSWORD` and `LOGIN_DISPLAY_NAME` (login tests), the secret
-`QASE_API_TOKEN` for Qase results, and the secret `SLACK_WEBHOOK_URL` for the alert below. The HTML report is kept as
-the `playwright-report` artifact.
+`QASE_API_TOKEN` for Qase results, and the secret `SLACK_WEBHOOK_URL` for the alert below. Each project's HTML
+report is kept as an artifact, `playwright-report-<project>`.
 
 When the scheduled run does not pass, `.github/workflows/slack-alert.yml` posts a message with a link to the run in
 `#qa-pipeline`. To check the webhook, run that workflow by hand: Actions -> Slack alert -> Run workflow. GitHub turns off

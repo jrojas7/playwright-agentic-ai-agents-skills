@@ -1,0 +1,66 @@
+{
+  "$comment": "SCRUM-7 cart data. variantId is the product variant (0: none).",
+  "mug": {
+    "id": 6,
+    "variantId": 0,
+    "name": "Mug The best is yet to come",
+    "price": "$11.90",
+    "path": "/index.php?id_product=6&rewrite=mug-the-best-is-yet-to-come&controller=product"
+  },
+  "cushion": {
+    "id": 10,
+    "variantId": 24,
+    "name": "Brown bear cushion",
+    "price": "$18.90",
+    "path": "/index.php?id_product=10&id_product_attribute=24&rewrite=brown-bear-cushion&controller=product"
+  },
+  "cushionColor": "White",
+  "addedTitle": "Product successfully added to your shopping cart",
+  "oneItem": "There is 1 item in your cart.",
+  "twoItems": "There are 2 items in your cart.",
+  "totals": {
+    "items": "2 items $30.80",
+    "shipping": "Shipping $7.00",
+    "taxIncluded": "Total (tax incl.) $37.80"
+  },
+  "cases": {
+    "addFirst": {
+      "qaseId": 46,
+      "tags": [
+        "@purchase-ac5"
+      ]
+    },
+    "addSecond": {
+      "qaseId": 47,
+      "tags": [
+        "@purchase-ac5"
+      ]
+    },
+    "deleteOne": {
+      "qaseId": 48,
+      "tags": [
+        "@purchase-ac5"
+      ]
+    },
+    "deleteLast": {
+      "qaseId": 49,
+      "tags": [
+        "@purchase-ac5"
+      ]
+    },
+    "contents": {
+      "qaseId": 50,
+      "tags": [
+        "@purchase-ac6",
+        "@price"
+      ]
+    },
+    "continueShopping": {
+      "qaseId": 51,
+      "tags": [
+        "@purchase-ac6",
+        "@navigation"
+      ]
+    }
+  }
+}

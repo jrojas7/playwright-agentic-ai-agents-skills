@@ -1,13 +1,48 @@
 {
-  "$comment": "SCRUM-6 login data. In overrides, a missing key uses the account from .env (LOGIN_EMAIL / LOGIN_PASSWORD), null leaves the field empty. Wrong values are fixed, non-personal strings. qaseId is the case number in Qase project TSTORE. message is Chromium's text; other browsers take theirs from native-messages.data.json by reason. bug marks a logged defect: the test is an expected failure until it is fixed.",
+  "$comment": "Login data of SCRUM-6 and SCRUM-7 (rows tagged with both stories prove a criterion of each). In overrides, a missing key uses the account from .env (LOGIN_EMAIL / LOGIN_PASSWORD), null leaves the field empty. Wrong values are fixed, non-personal strings. qaseId is the case number in Qase project TSTORE. message is Chromium's text; other browsers take theirs from native-messages.data.json by reason. bug marks a logged defect: the test is an expected failure until it is fixed.",
   "validLogin": {
     "qaseId": 27,
     "tags": [
       "@smoke",
-      "@login-ac1"
+      "@login-ac1",
+      "@scrum-7",
+      "@purchase-ac1"
     ]
   },
   "authenticationFailed": "Authentication failed.",
+  "emptyCredentials": {
+    "name": "both fields are empty",
+    "qaseId": 39,
+    "overrides": {
+      "email": null,
+      "password": null
+    },
+    "invalidField": "email",
+    "reason": "requiredField",
+    "message": "Please fill out this field.",
+    "tags": [
+      "@purchase-ac2",
+      "@validation",
+      "@negative",
+      "@email",
+      "@password"
+    ]
+  },
+  "accountWithoutSession": {
+    "qaseId": 40,
+    "tags": [
+      "@purchase-ac3",
+      "@negative",
+      "@security"
+    ]
+  },
+  "signOut": {
+    "qaseId": 41,
+    "tags": [
+      "@purchase-ac11",
+      "@logout"
+    ]
+  },
   "rejected": [
     {
       "name": "a wrong email with the valid password",
@@ -18,7 +53,9 @@
       "tags": [
         "@login-ac2",
         "@negative",
-        "@email"
+        "@email",
+        "@scrum-7",
+        "@purchase-ac2"
       ]
     },
     {
@@ -30,7 +67,9 @@
       "tags": [
         "@login-ac3",
         "@negative",
-        "@password"
+        "@password",
+        "@scrum-7",
+        "@purchase-ac2"
       ]
     },
     {
@@ -72,7 +111,9 @@
         "@login-ac4",
         "@validation",
         "@negative",
-        "@email"
+        "@email",
+        "@scrum-7",
+        "@purchase-ac2"
       ]
     },
     {
